@@ -22,7 +22,8 @@
 html{scroll-behavior:smooth;background:var(--bg);-webkit-text-size-adjust:100%}
 body{font:400 17px/1.65 "DM Sans",Arial,sans-serif;color:var(--text)}
 #scene{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;pointer-events:none;z-index:0}
-.flat #scene{display:none}
+.flat #scene,.flat .orb,.flat .see{display:none}
+.flat body{background:radial-gradient(ellipse 90% 60% at 75% 25%,rgba(56,189,248,.16),transparent 70%),radial-gradient(ellipse 80% 60% at 15% 85%,rgba(167,139,250,.14),transparent 70%),var(--bg);background-attachment:fixed}
 main,footer{position:relative;z-index:1}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
@@ -121,9 +122,12 @@ footer{text-align:center;padding:24px 24px 34px;color:var(--dim);font-size:15px}
  .bars div{font-size:10.5px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.flat #home{min-height:0;padding-block:120px 70px}.flat .sec{min-height:0;padding-block:60px}.flat .stage{height:auto;padding-top:0;margin-bottom:26px}.flat #contact{min-height:0;padding-top:70px}
 </style>
 </head>
 <body>
+<script>try{var c=document.createElement("canvas");if(!(c.getContext("webgl2")))throw 0}catch(e){document.documentElement.classList.add("flat")}</script>
 <canvas id="scene" aria-hidden="true"></canvas>
 <nav aria-label="Main"><div><a class="name" href="#home">Ali Rasoul Refaai</a><button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 <div class="menu" id="menu"><a href="#education">Education</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#certificates">Certificates</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
