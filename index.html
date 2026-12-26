@@ -10,7 +10,7 @@
 <meta property="og:title" content="Ali Rasoul Refaai, Biomedical Engineer">
 <meta property="og:description" content="Medical imaging, radiotherapy and healthcare AI. MSc, IEEE-published.">
 <meta property="og:url" content="https://alirasoulrifai.github.io/">
-<meta property="og:image" content="https://alirasoulrifai.github.io/avatar.jpg">
+<meta property="og:image" content="https://alirasoulrifai.github.io/alirasoulrefaai.github.io/preview.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307090f'/%3E%3Cg fill='none' stroke='%2338bdf8' stroke-width='1.8'%3E%3Cellipse cx='16' cy='16' rx='13' ry='5'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='5' transform='rotate(60 16 16)' stroke='%2334d399'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='5' transform='rotate(120 16 16)' stroke='%23a78bfa'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preload" href="dm-serif.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -22,7 +22,7 @@
 html{scroll-behavior:smooth;background:var(--bg);-webkit-text-size-adjust:100%}
 body{font:400 17px/1.65 "DM Sans",Arial,sans-serif;color:var(--text)}
 #scene{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;pointer-events:none;z-index:0}
-.flat #scene,.flat .orb,.flat .see{display:none}
+.flat #scene,.flat .orb,.flat .see,.flat .hint,.flat #warp,.flat #back,.flat #stars{display:none}
 .flat body{background:radial-gradient(ellipse 90% 60% at 75% 25%,rgba(56,189,248,.16),transparent 70%),radial-gradient(ellipse 80% 60% at 15% 85%,rgba(167,139,250,.14),transparent 70%),var(--bg);background-attachment:fixed}
 main,footer{position:relative;z-index:1}
 a{color:inherit}
@@ -56,15 +56,36 @@ h3{font-size:20px;line-height:1.3;font-weight:600}
 .link{display:inline-block;margin-top:12px;padding:4px 0;color:var(--cyan);font-weight:600;text-underline-offset:4px}
 
 /* hero */
-#home{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding-top:60px}
-.face{width:112px;height:112px;border-radius:50%;object-fit:cover;object-position:35% 40%;display:block;margin-bottom:26px;border:2px solid var(--bg);box-shadow:0 0 0 2px var(--cyan),0 0 34px rgba(56,189,248,.4)}
+#home{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding-top:80px;padding-bottom:30px;pointer-events:none}
+#home a{pointer-events:auto}
+.who{display:flex;align-items:center;gap:20px}
+.face{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:35% 40%;border:2px solid var(--bg);box-shadow:0 0 0 2px var(--cyan),0 0 34px rgba(56,189,248,.4)}
+#home h1{font-size:clamp(46px,5vw,72px);text-shadow:0 2px 30px #07090f}
+.intro{display:flex;flex-direction:column;align-items:center}
+.hint{color:#fff;font-weight:600;font-size:16px;text-shadow:0 0 12px #07090f,0 0 4px #07090f}
+#home .bio{margin-top:8px;font-size:17px;max-width:none;text-shadow:0 0 12px #07090f,0 0 4px #07090f}
+#home .btns{margin-top:18px;justify-content:center}
+#stars{position:fixed;inset:0;height:100vh;height:100lvh;z-index:2;pointer-events:none}
+#stars a{position:absolute;left:0;top:0;width:112px;height:56px;margin:-15px 0 0 -56px;padding-top:29px;text-align:center;text-decoration:none;font-weight:600;font-size:16px;line-height:1.1;color:#fff;pointer-events:auto;text-shadow:0 0 6px #07090f,0 0 3px #07090f,0 0 14px #07090f;will-change:transform}
+#stars a::before{content:"";position:absolute;left:50%;top:8px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(#fff 28%,var(--c) 62%);box-shadow:0 0 14px 3px var(--c),0 0 34px 6px color-mix(in srgb,var(--c) 45%,transparent)}
+#stars a::after{content:"";position:absolute;left:50%;top:15px;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid var(--c);animation:ping 2.8s ease-out infinite}
+#stars a:hover{color:var(--c)}
+#stars small{display:block;font-weight:500;font-size:13px;color:#fde9b0}
+@keyframes ping{from{transform:scale(.4);opacity:.95}70%,to{transform:scale(1.25);opacity:0}}
+#warp{position:fixed;inset:0;z-index:8;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,#fff 0,#cfe9ff 7%,#4aa8e8 22%,#1a2a5c 48%,var(--bg) 80%)}
+#back{position:fixed;right:18px;bottom:18px;z-index:6;display:flex;align-items:center;gap:10px;padding:10px 18px 10px 12px;border-radius:26px;font-weight:600;font-size:15px;line-height:1.2;text-decoration:none;color:#fff;background:rgba(16,22,42,.92);border:1px solid rgba(148,175,220,.4);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+#back.on{opacity:1;visibility:visible}
+#back:hover{border-color:var(--cyan)}
+main,#stars{transition:opacity .35s}
+.flying main{opacity:0}
+:is(h1,h2):focus{outline:none}
 .bio{color:#c3cede;font-size:19px;margin-top:20px;max-width:32em}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn{font:600 16px/1 "DM Sans",Arial,sans-serif;padding:16px 24px;border-radius:9px;text-decoration:none;color:var(--text);border:1px solid rgba(148,175,220,.4);background:rgba(11,15,28,.6);cursor:pointer}
 .btn:hover{border-color:var(--cyan);color:var(--cyan)}
 .btn.main{background:linear-gradient(135deg,var(--cyan),var(--green));color:#04121b;border-color:transparent}
 .btn.main:hover{color:#04121b;filter:brightness(1.1)}
-.orb{align-self:end;justify-self:center;padding-bottom:28px;text-align:center}
+.orb{text-align:center;margin-bottom:26px}
 .orb p{color:var(--dim);font-size:15px;margin-bottom:8px}
 .orb div{display:inline-flex;gap:4px;background:rgba(11,15,28,.8);border:1px solid var(--line);border-radius:12px;padding:4px}
 .orb button{font:italic 400 20px/1 "DM Serif Display",Georgia,serif;width:58px;height:44px;border:0;border-radius:8px;background:none;color:var(--dim);cursor:pointer}
@@ -93,12 +114,12 @@ h3{font-size:20px;line-height:1.3;font-weight:600}
 .bars span{min-height:2.5em}
 .card .cap{font-size:14px;line-height:1.5;margin-top:14px}
 
-#contact{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding-top:47vh;padding-bottom:30px}
+#contact{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding-top:51vh;padding-bottom:30px}
 #contact .panel{max-width:760px}
 .mail{display:inline-block;font:400 clamp(25px,4.6vw,50px)/1.2 "DM Serif Display",Georgia,serif;margin-top:26px;text-decoration-thickness:2px;text-decoration-color:var(--cyan);text-underline-offset:9px}
 #contact .btns{justify-content:center;margin-top:34px}
 #contact .see{max-width:none}
-footer{text-align:center;padding:24px 24px 34px;color:var(--dim);font-size:15px}
+footer{text-align:center;padding:24px 24px 84px;color:var(--dim);font-size:15px}
 #motion{font:500 15px/1 "DM Sans",Arial,sans-serif;color:var(--dim);background:rgba(11,15,28,.7);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-top:14px;cursor:pointer}
 @media(max-width:899px){
  .menu{display:none;width:100%;flex-direction:column;gap:0;padding:4px 0 14px;border-top:1px solid var(--line)}
@@ -107,13 +128,14 @@ footer{text-align:center;padding:24px 24px 34px;color:var(--dim);font-size:15px}
  #burger{display:block}
  nav>div{padding:0 20px}
  section{padding-inline:20px}
- #home{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:84px;padding-bottom:26px}
- .who{display:contents}
- .face{width:84px;height:84px;margin-bottom:14px}
- h1{font-size:46px}
- .orb{order:3;align-self:center;margin-top:0;padding:40svh 0 0}
- .bio{order:4;font-size:18px;margin-top:22px;line-height:1.55}
- #home .btns{order:5;justify-content:center;margin-top:20px}
+ #home{padding-top:74px;padding-bottom:22px}
+ .who{flex-direction:column;gap:10px}
+ .face{width:64px;height:64px}
+ #home h1{font-size:44px}
+ #home .bio{font-size:17px;line-height:1.5}
+ #back{padding:10px;border-radius:50%;right:14px;bottom:14px}#back span{display:none}
+ #stars a{font-size:15px;width:104px;margin-left:-52px}
+ #contact{padding-top:43vh}
  .sec{display:block;min-height:0;padding-block:0 60px}
  .stage{height:80vh;height:80svh;margin:0;padding-top:96px;text-align:center}
  .see{margin-inline:auto}
@@ -121,7 +143,7 @@ footer{text-align:center;padding:24px 24px 34px;color:var(--dim);font-size:15px}
  .two{grid-template-columns:1fr}
  .bars div{font-size:10.5px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 
 .flat #home{min-height:0;padding-block:120px 70px}.flat .sec{min-height:0;padding-block:60px}.flat .stage{height:auto;padding-top:0;margin-bottom:26px}.flat #contact{min-height:0;padding-top:70px}
 </style>
@@ -131,15 +153,17 @@ footer{text-align:center;padding:24px 24px 34px;color:var(--dim);font-size:15px}
 <canvas id="scene" aria-hidden="true"></canvas>
 <nav aria-label="Main"><div><a class="name" href="#home">Ali Rasoul Refaai</a><button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 <div class="menu" id="menu"><a href="#education">Education</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#certificates">Certificates</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
+<div id="stars"><a href="#education" style="--c:var(--cyan)">Education</a><a href="#experience" style="--c:var(--green)">Experience</a><a href="#projects" style="--c:var(--violet)">Projects</a><a href="#publications" style="--c:var(--pink)">Publications</a><a href="#certificates" style="--c:#7dd3fc">Certificates</a><a href="#skills" style="--c:var(--green)">Skills</a><a href="#contact" style="--c:#fbbf24">Contact<small>our Sun</small></a></div>
+<div id="warp" aria-hidden="true"></div>
+<a id="back" href="#home" aria-label="Back to the galaxy"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M20 16c0 3-2 5-5 5-5 0-8-4-8-8C7 8 11 4 17 4M12 16c0-3 2-5 5-5 5 0 8 4 8 8 0 5-4 9-10 9"/><circle cx="16" cy="16" r="1.6" fill="currentColor"/></svg><span>Back to the galaxy</span></a>
 <main>
 <section id="home" data-scene>
-  <div class="who">
-    <img class="face" src="avatar.jpg" alt="Ali Rasoul Refaai" width="112" height="112">
-    <h1>Ali Rasoul <em>Refaai</em></h1>
+  <div class="who"><img class="face" src="avatar.jpg" alt="Ali Rasoul Refaai" width="72" height="72"><h1>Ali Rasoul <em>Refaai</em></h1></div>
+  <div class="intro">
+    <p class="hint">This is our Milky Way. Tap a star to go there.</p>
     <p class="bio">Biomedical engineer in Damascus, working in medical imaging, radiotherapy and healthcare AI. MSc, IEEE-published.</p>
     <div class="btns"><a class="btn main" href="Ali_Rasoul_Refaai_CV.pdf" download>Download CV</a><a class="btn" href="#contact">Contact me</a></div>
   </div>
-  <div class="orb"><p>Choose an electron orbital</p><div role="group" aria-label="Electron orbital"><button type="button" data-orb="1s" aria-pressed="false">1s</button><button type="button" data-orb="2p" aria-pressed="false">2p</button><button type="button" data-orb="3d" aria-pressed="true">3d</button><button type="button" data-orb="4f" aria-pressed="false">4f</button></div></div>
 </section>
 
 <section id="education" class="sec r" data-scene>
@@ -199,7 +223,7 @@ footer{text-align:center;padding:24px 24px 34px;color:var(--dim);font-size:15px}
   </div>
 </section>
 
-<section id="contact" data-scene><div class="panel">
+<section id="contact" data-scene><div class="orb"><p>Choose an electron orbital</p><div role="group" aria-label="Electron orbital"><button type="button" data-orb="1s" aria-pressed="false">1s</button><button type="button" data-orb="2p" aria-pressed="false">2p</button><button type="button" data-orb="3d" aria-pressed="true">3d</button><button type="button" data-orb="4f" aria-pressed="false">4f</button></div></div><div class="panel">
   <h2>Get in touch</h2>
   <p class="bio" style="margin-inline:auto">About imaging equipment, a research collaboration or a healthcare AI project.</p>
   <a class="mail" href="mailto:eng.alirefaai@gmail.com">eng.alirefaai@gmail.com</a>
