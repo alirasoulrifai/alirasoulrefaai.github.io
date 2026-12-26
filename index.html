@@ -2,1069 +2,321 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ali Rasoul Refaai — Biomedical Engineer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ali Rasoul Refaai, Biomedical Engineer</title>
 <meta name="description" content="Biomedical engineer in Damascus working in medical imaging, radiotherapy and healthcare AI. MSc, IEEE-published.">
+<meta name="theme-color" content="#06323A">
 <link rel="canonical" href="https://alirasoulrifai.github.io/">
-<meta property="og:title" content="Ali Rasoul Refaai — Biomedical Engineer">
-<meta property="og:description" content="Biomedical engineer in Damascus working in medical imaging, radiotherapy and healthcare AI. MSc, IEEE-published.">
+<meta property="og:title" content="Ali Rasoul Refaai, Biomedical Engineer">
+<meta property="og:description" content="Medical imaging, radiotherapy and healthcare AI. MSc, IEEE-published.">
 <meta property="og:url" content="https://alirasoulrifai.github.io/">
 <meta property="og:image" content="https://alirasoulrifai.github.io/avatar.jpg">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2306323A'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23E9F0F0' stroke-width='4'/%3E%3Crect x='12' y='3' width='8' height='7' rx='1.5' fill='%23F58634'/%3E%3C/svg%3E">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-:root {
-  --bg: #07090f;
-  --surface: rgba(14,18,32,0.75);
-  --surface-solid: #0e1220;
-  --text: #e2e8f0;
-  --muted: #64748b;
-  --accent: #38bdf8;
-  --accent2: #34d399;
-  --accent3: #f472b6;
-  --accent4: #a78bfa;
-  --border: rgba(255,255,255,0.07);
-  --serif: 'DM Serif Display', Georgia, serif;
-  --sans: 'DM Sans', sans-serif;
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--deep:#06323A;--deeper:#04242A;--film:#E9F0F0;--ink:#0B2D33;--soft:#48666B;--mist:#B3CACC;--orange:#F58634;--rust:#B14E08;--teal:#0B7F80;--line:#C5D5D6}
+*,*::before,*::after{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.6 Archivo,Arial,sans-serif;color:var(--ink);background:var(--film)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:auto;padding:0 24px}
+section{padding:104px 0}
+h1,h2{font-stretch:125%;font-weight:800;line-height:1.05;letter-spacing:-.02em;text-align:center;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,54px)}
+h3{font-size:21px;line-height:1.25;font-weight:700;font-stretch:110%}
+.lead{max-width:600px;margin:20px auto 0;text-align:center;color:var(--soft);font-size:19px;line-height:1.55;text-wrap:pretty}
+.dark{background:var(--deep);color:var(--film)}
+.dark .lead,.dark p{color:var(--mist)}
+
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:var(--film)}
+nav div{max-width:560px;margin:auto;display:flex;justify-content:space-between;padding:0 18px}
+nav a{padding:16px 6px;text-decoration:none;font-weight:600;font-size:15px;line-height:24px}
+nav a:hover{color:var(--orange)}
+
+/* hero */
+#top{padding:28px 0 72px}
+h1{font-size:clamp(42px,8.2vw,104px)}
+.stage{display:grid;grid-template-columns:1fr minmax(0,460px) 1fr;gap:44px;align-items:center;margin-top:28px}
+.stage>p{font-size:19px;line-height:1.55;text-align:right;text-wrap:pretty;color:var(--film)}
+.gantry{position:relative;aspect-ratio:1;width:100%}
+.gantry svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.gantry canvas,.gantry img{position:absolute;left:15.5%;top:15.5%;width:69%;height:69%;border-radius:50%}
+#rot{transform-origin:200px 200px}
+#fan{opacity:0;transition:opacity .5s}
+.scanning #fan{opacity:.2}
+.dose label{display:block;font-weight:700;font-size:19px}
+.dose output{font-variant-numeric:tabular-nums}
+.dose p{font-size:15px;line-height:1.5;margin-top:4px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:#3E6C73}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:#3E6C73}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border-radius:50%;background:var(--orange);border:0}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--orange);border:0}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:36px}
+.btn{font:700 16px/1 Archivo,Arial,sans-serif;padding:17px 26px;border-radius:6px;text-decoration:none;border:2px solid var(--film);background:none;color:var(--film);cursor:pointer}
+.btn.main{background:var(--orange);border-color:var(--orange);color:var(--deeper)}
+.btn:hover{background:var(--film);border-color:var(--film);color:var(--deeper)}
+
+/* modalities */
+.mods{display:grid;grid-template-columns:repeat(5,1fr);gap:28px;margin-top:60px;padding:0;list-style:none;text-align:center}
+.mods svg{width:112px;height:112px;display:block;margin:0 auto 18px}
+.mods p{color:var(--soft);font-size:16px;line-height:1.5;margin-top:6px}
+
+/* experience */
+#experience{background:#fff}
+.time{list-style:none;padding:0;margin:64px 0 0;position:relative}
+.time::before{content:"";position:absolute;left:50%;top:10px;bottom:0;width:2px;margin-left:-1px;background:var(--line)}
+.time li{display:grid;grid-template-columns:1fr 1fr;column-gap:96px;position:relative;padding-bottom:56px}
+.time li:last-child{padding-bottom:0}
+.time li::before{content:"";position:absolute;left:50%;top:5px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;border:4px solid var(--teal)}
+.time li:first-child::before{background:var(--orange);border-color:var(--orange)}
+.when{font-weight:700;font-size:19px;text-align:right;color:var(--rust);font-stretch:110%}
+.when span{display:block;color:var(--soft);font-weight:400;font-size:16px;font-stretch:100%;line-height:1.45;margin-top:2px}
+.time p{margin-top:8px;color:var(--soft);max-width:46ch}
+
+/* work */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;margin-top:76px}
+.feat h3,.pair h3{font-size:27px;line-height:1.2;margin-bottom:12px;text-wrap:balance}
+.feat p+p{margin-top:12px}
+.more{display:inline-block;margin-top:16px;font-weight:700;color:var(--orange);text-underline-offset:4px;padding:6px 0}
+figure{background:var(--deeper);border-radius:10px;padding:26px 24px 22px}
+figcaption{font-size:14px;line-height:1.45;color:var(--mist);margin-top:16px;text-align:center}
+.seg{display:flex;gap:4px;background:var(--deep);border-radius:6px;padding:4px;margin-bottom:26px}
+.seg button{flex:1;font:600 15px/1 Archivo,Arial,sans-serif;padding:14px 4px;border:0;border-radius:4px;background:none;color:var(--film);cursor:pointer}
+.seg [aria-pressed=true]{background:var(--film);color:var(--deeper)}
+.bars{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;height:240px;align-items:end;text-align:center}
+.bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;font-size:12.5px;line-height:1.3;font-variant-numeric:tabular-nums}
+.bars i{display:block;background:var(--orange);border-radius:3px 3px 0 0;height:calc(var(--h)*190px);min-height:3px;margin:4px 0 6px;transition:height .6s cubic-bezier(.3,.8,.3,1)}
+.bars span{min-height:2.6em}
+.bars b{font-weight:600;color:var(--film)}
+.steps{list-style:none;padding:0;text-align:center}
+.steps li{padding:15px 12px;border:2px solid #2E5C63;border-radius:8px;font-size:16px;line-height:1.45;color:var(--mist);position:relative}
+.steps b{display:block;color:var(--film);font-size:18px}
+.steps li+li{margin-top:26px}
+.steps li+li::before{content:"";position:absolute;left:50%;top:-26px;height:24px;width:2px;margin-left:-1px;background:var(--orange)}
+.steps li:last-child{border-color:var(--orange)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:72px;margin-top:84px;padding-top:56px;border-top:2px solid #1F4D55}
+.pair h3{font-size:22px}
+
+/* background */
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:56px;text-align:center}
+.edu>div{background:#fff;border-radius:10px;padding:36px 28px}
+.edu p{color:var(--soft);margin-top:8px}
+.sub{text-align:center;margin:72px 0 20px;font-size:25px}
+.certs{list-style:none;padding:0;max-width:820px;margin:auto}
+.certs li{display:flex;justify-content:space-between;gap:28px;padding:15px 0;border-bottom:1px solid var(--line);line-height:1.45}
+.certs b{font-weight:600;display:block}
+.certs span{color:var(--soft)}
+.certs time{color:var(--soft);white-space:nowrap}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;text-align:center;margin-top:28px}
+.skills p{color:var(--soft);margin-top:8px;text-wrap:balance}
+
+#contact{text-align:center}
+.mail{display:inline-block;font-size:clamp(21px,4vw,42px);font-weight:700;font-stretch:112%;margin-top:32px;text-decoration-color:var(--orange);text-decoration-thickness:3px;text-underline-offset:8px;padding:6px 0}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;margin-top:36px}
+.links a{padding:10px 0;font-weight:600;text-underline-offset:5px;text-decoration-color:#4D7C83}
+.note{margin-top:44px;font-size:15px}
+
+@media(max-width:860px){
+ section{padding:76px 0}
+ #top{padding:20px 0 56px}
+ .stage{grid-template-columns:1fr;gap:18px;margin-top:14px;justify-items:center}
+ .stage>p{text-align:center;max-width:340px;font-size:18px}
+ .gantry{max-width:350px}
+ .dose{text-align:center;width:100%;max-width:340px}
+ .btns{margin-top:26px}
+ .mods{grid-template-columns:1fr;gap:26px;margin-top:44px;text-align:left;max-width:440px;margin-inline:auto}
+ .mods li{display:grid;grid-template-columns:76px 1fr;column-gap:20px;align-items:center}
+ .mods svg{width:76px;height:76px;margin:0}
+ .time{margin-top:48px}
+ .time::before{left:8px}
+ .time li{display:block;padding:0 0 44px 38px}
+ .time li::before{left:8px}
+ .when{text-align:left;margin-bottom:12px}
+ .feat,.pair{grid-template-columns:1fr;gap:30px;margin-top:56px}
+ .pair{padding-top:48px;gap:40px}
+ .edu,.skills{grid-template-columns:1fr}
+ figure{padding:20px 14px}
+ .bars{gap:5px}
+ .bars div{font-size:11.5px}
 }
-html { scroll-behavior: smooth; }
-body { font-family: var(--sans); background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.6; overflow-x: hidden; }
-
-/* ── FIX 1: section-wrap needs a defined height context so canvas can size itself ── */
-.section-wrap { position: relative; overflow: hidden; }
-.section-wrap .bg-canvas {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%;
-  pointer-events: none;
-  /* FIX 2: z-index -1 so ::after gradient overlay sits above canvas, both below content */
-  z-index: 0;
-  display: block; /* prevents inline gap */
-}
-.section-wrap .content { position: relative; z-index: 2; } /* FIX 3: content above both canvas and ::after */
-
-/* FIX 4: ::after gets z-index: 1 so it renders above canvas (z:0) but below content (z:2) */
-.section-wrap::after {
-  content: '';
-  position: absolute; inset: 0;
-  z-index: 1;
-  pointer-events: none;
-}
-#sec-hero::after    { background: radial-gradient(ellipse 70% 80% at 62% 50%, transparent 25%, var(--bg) 100%); }
-#sec-exp::after     { background: radial-gradient(ellipse 65% 80% at 32% 50%, transparent 18%, var(--bg) 95%); }
-#sec-proj::after    { background: radial-gradient(ellipse 65% 80% at 68% 50%, transparent 18%, var(--bg) 95%); }
-#sec-pub::after     { background: radial-gradient(ellipse 65% 80% at 32% 50%, transparent 18%, var(--bg) 95%); }
-#sec-edu::after     { background: radial-gradient(ellipse 65% 80% at 68% 50%, transparent 18%, var(--bg) 95%); }
-#sec-cert::after    { background: radial-gradient(ellipse 65% 80% at 32% 50%, transparent 18%, var(--bg) 95%); }
-#sec-skills::after  { background: radial-gradient(ellipse 65% 80% at 68% 50%, transparent 18%, var(--bg) 95%); }
-
-nav {
-  position: fixed; top: 0; left: 0; right: 0;
-  background: rgba(7,9,15,0.9); backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--border); z-index: 200;
-  padding: 0 48px; display: flex; align-items: center; justify-content: space-between; height: 60px;
-}
-.nav-name { font-family: var(--serif); font-size: 1.05rem; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-.nav-links { display: flex; gap: 28px; }
-.nav-links a { text-decoration: none; color: var(--muted); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
-.nav-links a:hover { color: var(--accent); }
-
-.container { max-width: 900px; margin: 0 auto; padding: 0 48px; }
-.section-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--accent); font-weight: 500; margin-bottom: 6px; }
-.section-title { font-family: var(--serif); font-size: 2rem; margin-bottom: 38px; }
-
-#sec-hero { padding: 148px 0 100px; border-bottom: 1px solid var(--border); background: var(--bg); }
-.hero-inner { display: flex; align-items: flex-start; gap: 52px; }
-.avatar {
-  width: 136px; height: 136px; flex-shrink: 0; border-radius: 50%;
-  background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(52,211,153,0.12));
-  border: 1px solid rgba(56,189,248,0.28);
-  display: flex; align-items: center; justify-content: center;
-  font-family: var(--serif); font-size: 1.9rem; color: var(--accent); position: relative;
-  letter-spacing: -0.02em;
-}
-.avatar::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 1px solid rgba(56,189,248,0.28); box-shadow: 0 0 18px rgba(56,189,248,0.18); animation: pr 3s ease-in-out infinite; }
-@keyframes pr { 0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.1);opacity:.25} }
-.hero-role { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 10px; font-weight: 500; }
-h1.hero-title { font-family: var(--serif); font-size: 2.8rem; line-height: 1.1; margin-bottom: 16px; }
-h1.hero-title em { color: var(--accent2); font-style: italic; }
-.hero-bio { font-size: 0.93rem; color: #94a3b8; max-width: 500px; line-height: 1.8; margin-bottom: 28px; }
-.hero-links { display: flex; gap: 10px; flex-wrap: wrap; }
-.btn { display: inline-flex; align-items: center; padding: 9px 20px; border-radius: 6px; font-size: 0.78rem; font-weight: 500; text-decoration: none; letter-spacing: 0.04em; transition: all 0.2s; cursor: pointer; border: none; font-family: var(--sans); }
-.btn-primary { background: linear-gradient(135deg, var(--accent), #0ea5e9); color: #06080f; }
-.btn-primary:hover { opacity:.86; transform:translateY(-1px); }
-.btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--muted); }
-.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
-.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-.tag { background: rgba(56,189,248,0.07); color: var(--accent); font-size: 0.7rem; padding: 4px 12px; border-radius: 20px; font-weight: 500; border: 1px solid rgba(56,189,248,0.18); }
-
-#sec-exp { padding: 90px 0 70px; border-top: 1px solid var(--border); background: var(--bg); }
-#sec-edu { padding: 90px 0 70px; border-top: 1px solid var(--border); background: var(--bg); }
-#sec-cert { padding: 90px 0 70px; border-top: 1px solid var(--border); background: var(--bg); }
-#sec-skills { padding: 90px 0 70px; border-top: 1px solid var(--border); background: var(--bg); }
-.timeline { display: flex; flex-direction: column; }
-.timeline-item { display: grid; grid-template-columns: 152px 1fr; gap: 24px; padding: 26px 0; border-bottom: 1px solid var(--border); transition: opacity .55s, transform .55s; }
-.timeline-item.animate-hidden { opacity: 0; transform: translateY(14px); }
-.timeline-item.visible { opacity: 1; transform: none; }
-.timeline-date { font-size: 0.76rem; color: var(--muted); padding-top: 2px; font-weight: 500; line-height: 1.5; }
-.timeline-body h3 { font-size: 0.92rem; font-weight: 500; margin-bottom: 3px; }
-.timeline-body .org { font-size: 0.8rem; color: var(--accent); margin-bottom: 8px; }
-.timeline-body p { font-size: 0.83rem; color: #94a3b8; line-height: 1.65; }
-.timeline-body ul { font-size: 0.83rem; color: #94a3b8; line-height: 1.65; padding-left: 16px; }
-.timeline-body ul li { margin-bottom: 4px; }
-.cert-grid { display: flex; flex-direction: column; gap: 0; }
-.cert-item { padding: 18px 0; border-bottom: 1px solid var(--border); transition: opacity .55s, transform .55s; }
-.cert-item.animate-hidden { opacity: 0; transform: translateY(12px); }
-.cert-item.visible { opacity: 1; transform: none; }
-.edu-card { display: block; padding: 28px; border-radius: 14px; background: rgba(14,18,32,0.65); backdrop-filter: blur(8px); border: 1px solid var(--border); margin-bottom: 18px; transition: opacity .55s, transform .55s; }
-.edu-card.animate-hidden { opacity: 0; transform: translateY(14px); }
-.edu-card.visible { opacity: 1; transform: none; }
-.cert-item h4 { font-size: 0.86rem; font-weight: 500; margin-bottom: 3px; }
-.cert-item p  { font-size: 0.78rem; color: var(--muted); }
-
-#sec-proj { padding: 90px 0 70px; border-top: 1px solid var(--border); background: var(--bg); }
-.projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.project-card { background: rgba(14,18,32,0.65); border: 1px solid var(--border); border-radius: 12px; padding: 26px; text-decoration: none; color: inherit; display: block; backdrop-filter: blur(8px); transition: opacity .55s, transform .55s, border-color .25s, box-shadow .25s; }
-.project-card.animate-hidden { opacity: 0; transform: translateY(14px); }
-.project-card.visible { opacity: 1; transform: none; }
-.project-card:hover { border-color: rgba(56,189,248,0.28); box-shadow: 0 8px 32px rgba(56,189,248,0.06); transform: translateY(-2px); }
-.project-icon { width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; font-size: .95rem; }
-.project-card h3 { font-size: 0.87rem; font-weight: 500; margin-bottom: 6px; }
-.project-card .proj-role { font-size: 0.74rem; color: var(--accent2); margin-bottom: 8px; font-weight: 500; }
-.project-card p { font-size: 0.8rem; color: #94a3b8; line-height: 1.6; margin-bottom: 14px; }
-.project-tech { display: flex; flex-wrap: wrap; gap: 5px; }
-.tech-tag { background: rgba(255,255,255,0.04); border: 1px solid var(--border); font-size: 0.67rem; padding: 2px 8px; border-radius: 20px; color: var(--muted); }
-
-#sec-pub { padding: 90px 0 70px; border-top: 1px solid var(--border); background: var(--bg); }
-.pub-list { display: flex; flex-direction: column; }
-.pub-item { padding: 26px 0; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 40px 1fr; gap: 18px; transition: opacity .55s, transform .55s; }
-.pub-item.animate-hidden { opacity: 0; transform: translateY(12px); }
-.pub-item.visible { opacity: 1; transform: none; }
-.pub-num { font-family: var(--serif); font-size: 1.4rem; color: rgba(255,255,255,0.07); line-height: 1; }
-.pub-body h3 { font-size: 0.88rem; font-weight: 500; line-height: 1.5; margin-bottom: 5px; }
-.pub-meta { font-size: 0.76rem; color: var(--muted); margin-bottom: 8px; }
-.pub-meta span { color: var(--accent2); }
-.pub-abstract { font-size: 0.8rem; color: #94a3b8; line-height: 1.65; }
-.pub-link { display: inline-flex; align-items: center; gap: 4px; font-size: 0.74rem; color: var(--accent); text-decoration: none; margin-top: 9px; font-weight: 500; }
-.pub-link:hover { text-decoration: underline; }
-.pub-badge { display: inline-block; background: rgba(56,189,248,0.1); color: var(--accent); border: 1px solid rgba(56,189,248,0.2); font-size: 0.65rem; padding: 2px 8px; border-radius: 20px; font-weight: 600; letter-spacing: 0.05em; margin-left: 8px; vertical-align: middle; }
-
-#sec-contact { padding: 100px 48px; border-top: 1px solid var(--border); text-align: center; background: var(--bg); }
-#sec-contact .section-title { margin-bottom: 10px; }
-#sec-contact p { color: var(--muted); margin-bottom: 32px; font-size: 0.9rem; }
-.contact-links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-footer { border-top: 1px solid var(--border); text-align: center; padding: 22px; font-size: 0.73rem; color: var(--muted); background: var(--bg); }
-
-@media (max-width: 640px) {
-  nav { padding: 0 18px; }
-  .nav-links { gap: 12px; }
-  .nav-links a { font-size: 0.67rem; }
-  .container { padding: 0 18px; }
-  .hero-inner { flex-direction: column; gap: 22px; }
-  .projects-grid { grid-template-columns: 1fr; }
-  .timeline-item { grid-template-columns: 1fr; gap: 4px; }
-  .pub-item { grid-template-columns: 1fr; }
-  .pub-num { display: none; }
-}
-
-.reveal{
-  opacity:0;
-  transform:translateY(30px);
-  transition:all .8s ease;
-}
-.reveal.visible{
-  opacity:1;
-  transform:translateY(0);
-}
-
-/* ── Mobile hamburger ── */
-.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; }
-.hamburger span { display: block; width: 22px; height: 2px; background: var(--muted); border-radius: 2px; transition: all 0.3s; }
-.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.hamburger.open span:nth-child(2) { opacity: 0; }
-.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-@media (max-width: 640px) {
-  nav { padding: 0 18px; height: auto; min-height: 56px; flex-wrap: wrap; align-items: center; }
-  .nav-name { font-size: 0.92rem; padding: 14px 0; }
-  .hamburger { display: flex; }
-  .nav-links {
-    display: none; flex-direction: column; gap: 0; width: 100%;
-    border-top: 1px solid var(--border); padding: 10px 0 14px;
-  }
-  .nav-links.open { display: flex; }
-  .nav-links a { font-size: 0.78rem; padding: 9px 4px; letter-spacing: 0.05em; }
-  .container { padding: 0 18px; }
-  .hero-inner { flex-direction: column; gap: 22px; }
-  .projects-grid { grid-template-columns: 1fr; }
-  .timeline-item { grid-template-columns: 1fr; gap: 4px; }
-  .pub-item { grid-template-columns: 1fr; }
-  .pub-num { display: none; }
-}
-
-.btn-cv { background: transparent; border: 1px solid rgba(52,211,153,0.45); color: var(--accent2); gap: 6px; }
-.btn-cv:hover { border-color: var(--accent2); background: rgba(52,211,153,0.08); transform: translateY(-1px); }
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="nav-name">Ali Rasoul Refaai</div>
-  <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
-  <div class="nav-links" id="nav-links">
-    <a href="#sec-hero">Home</a>
-    <a href="#sec-edu">Education</a>
-    <a href="#sec-exp">Experience</a>
-    <a href="#sec-proj">Projects</a>
-    <a href="#sec-pub">Publications</a>
-    <a href="#sec-cert">Certificates</a>
-    <a href="#sec-skills">Skills</a>
-    <a href="#sec-contact">Contact</a>
-  </div>
-</nav>
+<nav aria-label="Main"><div><a href="#experience">Experience</a><a href="#work">Work</a><a href="#background">Background</a><a href="#contact">Contact</a></div></nav>
 
-<!-- ══════════════ HERO — Atom BG ══════════════ -->
-<div class="section-wrap" id="sec-hero">
-  <canvas class="bg-canvas" id="bg-atom"></canvas>
-  <div class="content">
-    <section>
-      <div class="container">
-        <div class="hero-inner">
-          <img src="avatar.jpg" class="avatar" alt="Ali Rasoul Refaai" style="object-fit:cover;">
-          <div class="hero-text">
-            <div class="hero-role">Biomedical Engineer · AI Researcher</div>
-            <h1 class="hero-title">Ali Rasoul <em>Refaai</em></h1>
-            <p class="hero-bio">
-              Biomedical engineer (MSc, IEEE-published) covering CT, MRI, molecular imaging, X-ray and Varian radiotherapy across Syria, with a research background in healthcare AI and computer vision.
-            </p>
-            <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:20px;font-size:0.78rem;color:var(--muted)">
-              <span>📍 Damascus, Syria</span>
-            </div>
-            <div class="hero-links">
-              <a href="mailto:eng.alirefaai@gmail.com" class="btn btn-primary">✉ eng.alirefaai@gmail.com</a>
-              <a href="Ali_Rasoul_Refaai_CV.pdf" download="Ali_Rasoul_Refaai_CV.pdf" class="btn btn-cv">⬇ Download CV</a>
-              <a href="https://www.linkedin.com/in/alirifa3i" target="_blank" class="btn btn-ghost">LinkedIn</a>
-              <a href="https://github.com/alirasoulrifai" target="_blank" class="btn btn-ghost">GitHub</a>
-              <a href="https://huggingface.co/AliRasoulRifai" target="_blank" class="btn btn-ghost">🤗 HuggingFace</a>
-              <a href="https://www.researchgate.net/profile/Ali-Rasoul-Rifai?ev=hdr_xprf" target="_blank" class="btn btn-ghost">ResearchGate</a>
-            </div>
-            <div class="tags">
-              <span class="tag">Clinical Engineering</span>
-              <span class="tag">Deep Learning</span>
-              <span class="tag">Medical Imaging</span>
-              <span class="tag">RAG Systems</span>
-              <span class="tag">Computer Vision</span>
-              <span class="tag">LLMs</span>
-              <span class="tag">Python</span>
-              <span class="tag">PyTorch</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
-</div>
-
-<!-- ══════════════ EDUCATION — Atom BG ══════════════ -->
-<div class="section-wrap" id="sec-edu">
-  <canvas class="bg-canvas" id="bg-edu"></canvas>
-  <div class="content">
-    <section>
-      <div class="container">
-        <div class="section-label">Academic Background</div>
-        <h2 class="section-title">Education</h2>
-
-        <div class="edu-grid">
-
-          <div class="edu-card">
-            <div style="display:flex;align-items:flex-start;gap:18px">
-              <div style="width:42px;height:42px;border-radius:10px;background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.2);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0">🎓</div>
-              <div style="flex:1">
-                <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent);font-weight:600;margin-bottom:4px">2023 – 2025</div>
-                <h3 style="font-size:1rem;font-weight:500;margin-bottom:3px">M.Sc. Biomedical Engineering</h3>
-                <div style="font-size:0.82rem;color:var(--accent2);margin-bottom:10px">Medical Imaging &amp; AI · Lebanese International University</div>
-                <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.2);border-radius:20px;padding:3px 12px;font-size:0.72rem;color:var(--accent2);font-weight:600;margin-bottom:12px">GPA: 3.52 / 4.0</div>
-                <p style="font-size:0.83rem;color:#94a3b8;line-height:1.65">
-                  <strong style="color:var(--text)">Thesis:</strong> SAM-GAN Synthesis for Equitable Skin Cancer Diagnosis — a deep-learning pipeline combining StyleGAN2-ADA generative augmentation, SAM segmentation, and classification models (ConvNeXt, EfficientNet, ViT) to address class imbalance in dermoscopy. Published at <span style="color:var(--accent)">ICABME 2025 / IEEE Xplore</span>.
-                </p>
-                <div class="project-tech" style="margin-top:12px">
-                  <span class="tech-tag">Deep Learning</span><span class="tech-tag">Medical Imaging</span>
-                  <span class="tech-tag">GANs</span><span class="tech-tag">Computer Vision</span><span class="tech-tag">PyTorch</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="edu-card">
-            <div style="display:flex;align-items:flex-start;gap:18px">
-              <div style="width:42px;height:42px;border-radius:10px;background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.2);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0">🏛️</div>
-              <div style="flex:1">
-                <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent4);font-weight:600;margin-bottom:4px">2019 – 2023</div>
-                <h3 style="font-size:1rem;font-weight:500;margin-bottom:3px">B.Sc. Biomedical Engineering</h3>
-                <div style="font-size:0.82rem;color:var(--accent4);margin-bottom:10px">Lebanese International University · Faculty of Engineering</div>
-                <p style="font-size:0.83rem;color:#94a3b8;line-height:1.65">
-                  <strong style="color:var(--text)">Senior Project:</strong> Soft Exoskeleton Glove for Enhancing Hand Functionality in Muscle Atrophy — Arduino-based wearable with Bluetooth control and 3D-printed components.
-                </p>
-                <div class="project-tech" style="margin-top:12px">
-                  <span class="tech-tag">Biomedical Engineering</span><span class="tech-tag">Arduino</span>
-                  <span class="tech-tag">3D Printing</span><span class="tech-tag">Embedded Systems</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-  </div>
-</div>
-
-<!-- ══════════════ EXPERIENCE — Neural Net BG ══════════════ -->
-<div class="section-wrap" id="sec-exp">
-  <canvas class="bg-canvas" id="bg-nn"></canvas>
-  <div class="content">
-    <section>
-      <div class="container">
-        <div class="section-label">Career</div>
-        <h2 class="section-title">Experience</h2>
-        <div class="timeline">
-
-          <div class="timeline-item">
-            <div class="timeline-date">Apr 2026 –<br>Present</div>
-            <div class="timeline-body">
-              <h3>Biomedical Sales Engineer</h3>
-              <div class="org">A.S.T.E (Al-Shatta for Technical Engineering) · Authorized Distributor of Siemens Healthineers · Syria</div>
-              <ul>
-                <li>Cover CT, MRI, molecular imaging, X-ray and Varian radiotherapy systems for governmental tenders and private healthcare clients.</li>
-                <li>Analyze technical specifications and prepare financial-technical offers with engineering, technical and finance teams.</li>
-                <li>Present and demonstrate systems to physicians, biomedical engineers and healthcare decision-makers.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-date">Sep 2025 –<br>Nov 2025</div>
-            <div class="timeline-body">
-              <h3>AI Research Intern · Technical Lead</h3>
-              <div class="org">AI CoLab — MedStar Health / Georgetown University · Remote</div>
-              <ul>
-                <li>Appointed Technical Lead of a multidisciplinary team of data scientists, bioinformatics specialists, and clinical domain experts to develop an AI-driven hospital quality analysis system.</li>
-                <li>Built full data pipeline processing 400,000+ HCAHPS records; developed RAG system using MiniLM-L6-v2, FAISS indexing, and local LLMs.</li>
-                <li>Completed CITI training in Human Subject Protection, Responsible Conduct of Research, and Conflict of Interest.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-date">Apr 2024 –<br>Apr 2025</div>
-            <div class="timeline-body">
-              <h3>Clinical Engineer Intern</h3>
-              <div class="org">Elias Al-Hrawi General Hospital · Zahle, Lebanon · On-site</div>
-              <ul>
-                <li>Gained direct exposure to procurement and device deployment, from vendor evaluation and acceptance testing to staff training and post-installation support.</li>
-                <li>Served as liaison between clinical departments and technical teams, translating clinical requirements into technical specifications.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="timeline-item">
-            <div class="timeline-date">Jan 2023 –<br>Sep 2024</div>
-            <div class="timeline-body">
-              <h3>Co-Founder &amp; Manager</h3>
-              <div class="org">Trust Trading · Hardware Store · Zahle, Lebanon</div>
-              <ul>
-                <li>Co-founded and grew a retail business from zero, managing supplier sourcing, pricing, marketing and customer relations.</li>
-                <li>Recruited and managed a small team, and built an Excel-based product and pricing database.</li>
-              </ul>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-  </div>
-</div>
-
-<!-- ══════════════ PROJECTS — Physiology BG ══════════════ -->
-<div class="section-wrap" id="sec-proj">
-  <canvas class="bg-canvas" id="bg-body"></canvas>
-  <div class="content">
-    <section>
-      <div class="container">
-        <div class="section-label">Work</div>
-        <h2 class="section-title">Projects</h2>
-        <div class="projects-grid">
-
-          <div class="project-card">
-            <div class="project-icon" style="background:rgba(56,189,248,0.1)">🤖</div>
-            <h3>AI-Driven Hospital Quality Analysis</h3>
-            <div class="proj-role">Technical Lead · AI CoLab, MedStar Health / Georgetown</div>
-            <p>RAG system processing 400,000+ HCAHPS records. Automated compliance checks, performance visualizations, and quality improvement recommendations via Streamlit app.</p>
-            <div class="project-tech">
-              <span class="tech-tag">RAG</span><span class="tech-tag">FAISS</span>
-              <span class="tech-tag">MiniLM-L6-v2</span><span class="tech-tag">LLMs</span>
-              <span class="tech-tag">Streamlit</span><span class="tech-tag">Python</span>
-            </div>
-          </div>
-
-          <a href="https://doi.org/10.1109/ICABME66883.2025.11211545" target="_blank" rel="noopener" class="project-card">
-            <div class="project-icon" style="background:rgba(52,211,153,0.1)">🧬</div>
-            <h3>SAM-GAN Skin Cancer Diagnosis</h3>
-            <div class="proj-role">Master's Thesis · Published at ICABME 2025</div>
-            <p>Deep-learning pipeline for skin cancer classification on ISIC 2019 dataset using StyleGAN2-ADA augmentation, SAM segmentation, and classification models (ConvNeXt, EfficientNet, ViT).</p>
-            <div class="project-tech">
-              <span class="tech-tag">StyleGAN2-ADA</span><span class="tech-tag">SAM</span>
-              <span class="tech-tag">ConvNeXt</span><span class="tech-tag">ViT</span>
-              <span class="tech-tag">PyTorch</span><span class="tech-tag">ISIC 2019</span>
-            </div>
-            <div style="margin-top:14px;font-size:0.75rem;color:var(--accent);font-weight:500">↗ Read the paper on IEEE Xplore</div>
-          </a>
-
-          <div class="project-card">
-            <div class="project-icon" style="background:rgba(244,114,182,0.1)">🦾</div>
-            <h3>Soft Exoskeleton Glove</h3>
-            <div class="proj-role">Senior Project · Lebanese International University</div>
-            <p>Wearable soft exoskeleton glove with Arduino-based dual control system (smartphone app &amp; physical buttons) and 3D-printed components for patients with muscle atrophy.</p>
-            <div class="project-tech">
-              <span class="tech-tag">Arduino</span><span class="tech-tag">Bluetooth</span>
-              <span class="tech-tag">3D Printing</span><span class="tech-tag">Embedded C</span>
-              <span class="tech-tag">Wearables</span>
-            </div>
-          </div>
-
-          <div class="project-card">
-            <div class="project-icon" style="background:rgba(167,139,250,0.1)">📊</div>
-            <h3>Hospital Performance Statistical Analysis</h3>
-            <div class="proj-role">Personal Research · Dr. Omar Al-Jawfi</div>
-            <p>Conducted statistical analysis using paired t-tests and delta (Δ) metrics to evaluate hospital performance changes as part of personal research within the AI CoLab program.</p>
-            <div class="project-tech">
-              <span class="tech-tag">Statistical Analysis</span><span class="tech-tag">Paired t-test</span>
-              <span class="tech-tag">Python</span><span class="tech-tag">Pandas</span>
-              <span class="tech-tag">NumPy</span>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-  </div>
-</div>
-
-<!-- ══════════════ PUBLICATIONS — Radiology BG ══════════════ -->
-<div class="section-wrap" id="sec-pub">
-  <canvas class="bg-canvas" id="bg-radio"></canvas>
-  <div class="content">
-    <section>
-      <div class="container">
-        <div class="section-label">Research</div>
-        <h2 class="section-title">Publications</h2>
-        <div class="pub-list">
-
-          <div class="pub-item">
-            <div class="pub-num">01</div>
-            <div class="pub-body">
-              <h3>
-                SAM-GAN Synthesis for Equitable Skin Cancer Diagnosis: A Deep Learning Approach to Address Class Imbalance in Dermoscopy
-                <span class="pub-badge">IEEE</span>
-              </h3>
-              <div class="pub-meta">
-                <span>ICABME 2025 — Beirut Arab University, Lebanon</span> · Presented Oct 9–10, 2025<br>
-                Abou Ali, M., Rifai, A.R., Dornaika, F., Arganda-Carreras, I., Cherry, A., Hajj-Hassan, M., &amp; Hamawy, L.
-              </div>
-              <p class="pub-abstract">
-                Deep-learning pipeline combining StyleGAN2-ADA generative augmentation, SAM-based lesion segmentation, and multiple classification models (ConvNeXt, EfficientNet, Vision Transformer) to address class imbalance in dermoscopy. Achieved improved performance over baseline and recent augmentation methods on the ISIC 2019 dataset.
-              </p>
-              <a href="https://doi.org/10.1109/ICABME66883.2025.11211545" target="_blank" class="pub-link">↗ View on IEEE Xplore · DOI: 10.1109/ICABME66883.2025.11211545</a>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-  </div>
-</div>
-
-<!-- ══════════════ CERTIFICATES ══════════════ -->
-<div class="section-wrap" id="sec-cert">
-  <canvas class="bg-canvas" id="bg-cert"></canvas>
-  <div class="content">
-    <section>
-      <div class="container">
-        <div style="margin-top:0">
-          <div class="section-label">Credentials</div>
-          <h2 class="section-title" style="margin-bottom:24px">Certifications</h2>
-          <div class="cert-grid">
-            <div class="cert-item">
-              <h4>Professional Business Etiquette (15 hours)</h4>
-              <p>Damascus Chamber of Commerce Training Center · November 2026</p>
-            </div>
-            <div class="cert-item">
-              <h4>CITI Program — Human Subject Protection, Responsible Conduct of Research, Conflict of Interest</h4>
-              <p>Social-Behavioral-Educational · September 2025</p>
-            </div>
-            <div class="cert-item">
-              <h4>Project Management Training</h4>
-              <p>Project Management Institute with INJAZ AL-ARAB · June 9, 2025</p>
-            </div>
-            <div class="cert-item">
-              <h4>MRI in Engineering Practice</h4>
-              <p>Learnak Workshop · April 25, 2025</p>
-            </div>
-            <div class="cert-item">
-              <h4>Introduction to CT-Scan Machine</h4>
-              <p>Learnak Workshop · April 21, 2025</p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-  </div>
-</div>
-
-<!-- ══════════════ SKILLS ══════════════ -->
-<div class="section-wrap" id="sec-skills">
-  <canvas class="bg-canvas" id="bg-skills"></canvas>
-  <div class="content">
-    <section>
-      <div class="container">
-        <!-- Skills -->
-        <div style="margin-top:0">
-          <div class="section-label">Toolkit</div>
-          <h2 class="section-title" style="margin-bottom:28px">Technical Skills</h2>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
-
-            <div style="background:rgba(14,18,32,0.6);border:1px solid var(--border);border-radius:12px;padding:22px;backdrop-filter:blur(8px)">
-              <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--accent2);margin-bottom:12px;font-weight:600">AI &amp; Data Science</div>
-              <div class="tags" style="margin-top:0">
-                <span class="tag" style="color:var(--accent2);border-color:rgba(52,211,153,0.2);background:rgba(52,211,153,0.07)">Computer Vision</span>
-                <span class="tag" style="color:var(--accent2);border-color:rgba(52,211,153,0.2);background:rgba(52,211,153,0.07)">RAG / LLMs</span>
-                <span class="tag" style="color:var(--accent2);border-color:rgba(52,211,153,0.2);background:rgba(52,211,153,0.07)">Agentic AI</span>
-                <span class="tag" style="color:var(--accent2);border-color:rgba(52,211,153,0.2);background:rgba(52,211,153,0.07)">StyleGAN2-ADA</span>
-                <span class="tag" style="color:var(--accent2);border-color:rgba(52,211,153,0.2);background:rgba(52,211,153,0.07)">Vision Transformers</span>
-                <span class="tag" style="color:var(--accent2);border-color:rgba(52,211,153,0.2);background:rgba(52,211,153,0.07)">FAISS</span>
-              </div>
-            </div>
-
-            <div style="background:rgba(14,18,32,0.6);border:1px solid var(--border);border-radius:12px;padding:22px;backdrop-filter:blur(8px)">
-              <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--accent4);margin-bottom:12px;font-weight:600">Frameworks &amp; Tools</div>
-              <div class="tags" style="margin-top:0">
-                <span class="tag" style="color:var(--accent4);border-color:rgba(167,139,250,0.2);background:rgba(167,139,250,0.07)">PyTorch</span>
-                <span class="tag" style="color:var(--accent4);border-color:rgba(167,139,250,0.2);background:rgba(167,139,250,0.07)">TensorFlow</span>
-                <span class="tag" style="color:var(--accent4);border-color:rgba(167,139,250,0.2);background:rgba(167,139,250,0.07)">Hugging Face</span>
-                <span class="tag" style="color:var(--accent4);border-color:rgba(167,139,250,0.2);background:rgba(167,139,250,0.07)">OpenCV</span>
-                <span class="tag" style="color:var(--accent4);border-color:rgba(167,139,250,0.2);background:rgba(167,139,250,0.07)">Streamlit</span>
-                <span class="tag" style="color:var(--accent4);border-color:rgba(167,139,250,0.2);background:rgba(167,139,250,0.07)">Git / GitHub</span>
-                <span class="tag" style="color:var(--accent4);border-color:rgba(167,139,250,0.2);background:rgba(167,139,250,0.07)">MATLAB</span>
-              </div>
-            </div>
-
-            <div style="background:rgba(14,18,32,0.6);border:1px solid var(--border);border-radius:12px;padding:22px;backdrop-filter:blur(8px)">
-              <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--accent3);margin-bottom:12px;font-weight:600">Clinical Engineering</div>
-              <div class="tags" style="margin-top:0">
-                <span class="tag" style="color:var(--accent3);border-color:rgba(244,114,182,0.2);background:rgba(244,114,182,0.07)">Medical Devices</span>
-                <span class="tag" style="color:var(--accent3);border-color:rgba(244,114,182,0.2);background:rgba(244,114,182,0.07)">FDA / IEC 60601</span>
-                <span class="tag" style="color:var(--accent3);border-color:rgba(244,114,182,0.2);background:rgba(244,114,182,0.07)">JCI Standards</span>
-                <span class="tag" style="color:var(--accent3);border-color:rgba(244,114,182,0.2);background:rgba(244,114,182,0.07)">Calibration</span>
-                <span class="tag" style="color:var(--accent3);border-color:rgba(244,114,182,0.2);background:rgba(244,114,182,0.07)">ISO 13485</span>
-              </div>
-            </div>
-
-            <div style="background:rgba(14,18,32,0.6);border:1px solid var(--border);border-radius:12px;padding:22px;backdrop-filter:blur(8px)">
-              <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--accent);margin-bottom:12px;font-weight:600">Languages</div>
-              <div class="tags" style="margin-top:0">
-                <span class="tag">Arabic — Native</span>
-                <span class="tag">English — Fluent</span>
-                <span class="tag">German — Basic</span>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </section>
-  </div>
-</div>
-
-<!-- ══════════════ CONTACT ══════════════ -->
-<div class="section-wrap" id="sec-contact">
-  <div class="content">
-    <div class="section-label" style="display:block;text-align:center">Say hello</div>
-    <h2 class="section-title" style="text-align:center;margin-bottom:10px">Get in Touch</h2>
-    <p>Open to research collaborations and healthcare AI projects.</p>
-    <div class="contact-links">
-      <a href="mailto:eng.alirefaai@gmail.com" class="btn btn-primary">✉ eng.alirefaai@gmail.com</a>
-      <a href="Ali_Rasoul_Refaai_CV.pdf" download="Ali_Rasoul_Refaai_CV.pdf" class="btn btn-cv">⬇ Download CV</a>
-              <a href="https://www.linkedin.com/in/alirifa3i" target="_blank" class="btn btn-ghost">LinkedIn</a>
-              <a href="https://github.com/alirasoulrifai" target="_blank" class="btn btn-ghost">GitHub</a>
-      <a href="https://huggingface.co/AliRasoulRifai" target="_blank" class="btn btn-ghost">🤗 HuggingFace</a>
-      <a href="https://www.researchgate.net/profile/Ali-Rasoul-Rifai?ev=hdr_xprf" target="_blank" class="btn btn-ghost">ResearchGate</a>
-      <a href="tel:+96181986049" class="btn btn-ghost">🇱🇧 +961 81 986 049</a>
-      <a href="tel:+963995068832" class="btn btn-ghost">🇸🇾 +963 99 506 8832</a>
+<main>
+<section id="top" class="dark"><div class="wrap">
+  <h1>Ali Rasoul Refaai</h1>
+  <div class="stage">
+    <p>Biomedical engineer in Damascus, working in medical imaging, radiotherapy and healthcare AI.</p>
+    <div class="gantry" id="gantry">
+      <img src="portrait.png" alt="Portrait of Ali Rasoul Refaai">
+      <canvas id="ct" width="256" height="256" hidden aria-hidden="true"></canvas>
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <circle cx="200" cy="200" r="171" fill="none" stroke="#E9F0F0" stroke-width="50"/>
+        <circle cx="200" cy="200" r="171" fill="none" stroke="#C5D5D6" stroke-width="30"/>
+        <g id="rot">
+          <path id="fan" d="M200 44 L109 331.800 A160 160 0 0 0 291 331.800 Z" fill="#F58634"/>
+          <path d="M102.900 340.100 A171 171 0 0 0 297.100 340.100" fill="none" stroke="#0B7F80" stroke-width="20"/>
+          <rect x="176" y="14" width="48" height="30" rx="5" fill="#F58634"/>
+        </g>
+      </svg>
+    </div>
+    <div class="dose">
+      <label for="views">Rebuilt from <output id="n">180</output> views</label>
+      <input type="range" id="views" min="4" max="180" value="180">
+      <p>A CT scanner builds a picture from many angles. Your browser just did the same with my photo. Drag to use fewer views and see what is lost.</p>
     </div>
   </div>
-</div>
+  <div class="btns"><a class="btn main" href="Ali_Rasoul_Refaai_CV.pdf" download>Download CV</a><button class="btn" id="again" type="button">Scan again</button></div>
+</div></section>
 
-<footer>© 2026 Ali Rasoul Refaai · Damascus, Syria</footer>
+<section><div class="wrap">
+  <h2>The systems I cover</h2>
+  <p class="lead">At A.S.T.E, the authorized Siemens Healthineers distributor in Syria, I match these systems to what a hospital needs.</p>
+  <ul class="mods">
+    <li><svg viewBox="0 0 112 112" fill="none" stroke="#0B2D33" stroke-width="5"><circle cx="56" cy="56" r="42"/><circle cx="56" cy="56" r="22"/><path d="M46 14h20" stroke="#F58634" stroke-width="13"/></svg><div><h3>CT</h3><p>Cross-sections from X&#8209;ray views</p></div></li>
+    <li><svg viewBox="0 0 112 112" fill="none" stroke="#0B2D33" stroke-width="5"><rect x="44" y="34" width="24" height="44" rx="4" stroke="#F58634"/><path d="M36 34C8 34 8 78 36 78M76 34c28 0 28 44 0 44M36 20C-8 20-8 92 36 92M76 20c44 0 44 72 0 72"/></svg><div><h3>MRI</h3><p>Soft tissue, without radiation</p></div></li>
+    <li><svg viewBox="0 0 112 112" fill="none" stroke="#0B2D33" stroke-width="5"><circle cx="56" cy="56" r="42" stroke-dasharray="16.5 5.49"/><path d="M26 56h60" stroke="#F58634"/><circle cx="56" cy="56" r="8" fill="#F58634" stroke="none"/></svg><div><h3>Molecular imaging</h3><p>SPECT/CT and PET/CT, showing function</p></div></li>
+    <li><svg viewBox="0 0 112 112" fill="none" stroke="#0B2D33" stroke-width="5"><path d="M56 26 24 88M56 26l32 62"/><path d="M14 92h84"/><path d="M46 18h20" stroke="#F58634" stroke-width="13"/></svg><div><h3>X&#8209;ray</h3><p>Fixed and mobile systems</p></div></li>
+    <li><svg viewBox="0 0 112 112" fill="none" stroke="#0B2D33" stroke-width="5"><circle cx="56" cy="56" r="42"/><path d="M56 56V20M56 56 24.800 74M56 56l31.200 18"/><circle cx="56" cy="56" r="10" fill="#F58634" stroke="none"/></svg><div><h3>Radiotherapy</h3><p>Varian linear accelerators and CT simulation</p></div></li>
+  </ul>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <ol class="time">
+    <li><div class="when">April 2026 to now<span>A.S.T.E (Al-Shatta for Technical Engineering), Syria</span></div><div><h3>Biomedical Sales Engineer</h3><p>I cover the imaging and radiotherapy portfolio for government tenders and private hospitals. I analyze technical specifications, prepare technical and financial offers with the engineering and finance teams, and demonstrate systems to physicians and engineers.</p></div></li>
+    <li><div class="when">September to November 2025<span>AI CoLab, MedStar Health and Georgetown University, remote</span></div><div><h3>AI Research Intern, Technical Lead</h3><p>I led a team of data scientists, bioinformatics specialists and clinical experts building an AI system for hospital quality analysis, and presented our progress to clinical mentors.</p></div></li>
+    <li><div class="when">April 2024 to April 2025<span>Elias Al-Hrawi General Hospital, Zahle, Lebanon</span></div><div><h3>Clinical Engineer Intern</h3><p>I saw how a hospital buys and deploys equipment, from vendor evaluation and acceptance testing to staff training, and linked clinical departments with technical teams.</p></div></li>
+    <li><div class="when">January 2023 to September 2024<span>Trust Trading, Zahle, Lebanon</span></div><div><h3>Co-Founder and Manager</h3><p>I co-founded a hardware store and ran suppliers, pricing, marketing and a small team.</p></div></li>
+  </ol>
+</div></section>
+
+<section id="work" class="dark"><div class="wrap">
+  <h2>Research and projects</h2>
+
+  <div class="feat">
+    <div>
+      <h3>Fairer skin cancer diagnosis with synthetic images</h3>
+      <p>In a public set of skin lesion photos, common moles outnumber the rarest lesions by more than 50 to 1, so AI models learn the rare ones poorly. For my master’s thesis I worked on generating realistic images of the rare classes, using SAM and StyleGAN2-ADA, to give every class equal weight.</p>
+      <p>Published at IEEE ICABME 2025 with M. Abou Ali, F. Dornaika, I. Arganda-Carreras, A. Cherry, M. Hajj-Hassan and L. Hamawy. I am second author, as A. R. Rifai.</p>
+      <a class="more" href="https://doi.org/10.1109/ICABME66883.2025.11211545" target="_blank" rel="noopener">Read the paper on IEEE Xplore</a>
+    </div>
+    <figure>
+      <div class="seg" role="group" aria-label="Dataset version"><button type="button" aria-pressed="true" data-v="0">Original</button><button type="button" aria-pressed="false" data-v="2400">2,400 each</button><button type="button" aria-pressed="false" data-v="7200">7,200 each</button></div>
+      <div class="bars" id="bars"></div>
+      <figcaption>Images per class. Original counts are the public ISIC 2019 training set; the balanced sizes are the two sets built in the paper.</figcaption>
+    </figure>
+  </div>
+
+  <div class="feat">
+    <div>
+      <h3>Asking hospital quality data a question</h3>
+      <p>US hospitals publish patient survey results (HCAHPS), but the tables are hard to read. At AI CoLab I built a pipeline for more than 400,000 records and a language model that answers from the retrieved data, with hospital comparisons and charts in a Streamlit app.</p>
+    </div>
+    <figure><ol class="steps"><li><b>Question</b>Typed in plain language</li><li><b>Retrieval</b>MiniLM embeddings and FAISS find matching records</li><li><b>Answer</b>A language model replies from those records</li></ol></figure>
+  </div>
+
+  <div class="pair">
+    <div><h3>Soft exoskeleton glove</h3><p>My bachelor’s project: a wearable glove that helps people with muscle atrophy grasp and release. It has 3D-printed parts and an Arduino controller, and works from a phone or physical buttons.</p></div>
+    <div><h3>Measuring hospital performance</h3><p>A statistical study within AI CoLab with Dr. Omar Al-Jawfi, using paired t-tests to check how hospital performance changed over time.</p></div>
+  </div>
+</div></section>
+
+<section id="background"><div class="wrap">
+  <h2>Background</h2>
+  <div class="edu">
+    <div><h3>MSc Biomedical Engineering</h3><p>Medical imaging and AI, GPA 3.52<br>Lebanese International University<br>2023 to 2025</p></div>
+    <div><h3>BSc Biomedical Engineering</h3><p>Faculty of Engineering<br>Lebanese International University<br>2019 to 2023</p></div>
+  </div>
+  <h3 class="sub">Training</h3>
+  <ul class="certs">
+    <li><div><b>Professional Business Etiquette, 15 hours</b><span>Damascus Chamber of Commerce Training Center</span></div><time>Nov 2026</time></li>
+    <li><div><b>Human Subject Protection, Responsible Conduct of Research, Conflict of Interest</b><span>CITI Program</span></div><time>Sep 2025</time></li>
+    <li><div><b>Project Management Training</b><span>Project Management Institute with INJAZ Al-Arab</span></div><time>Jun 2025</time></li>
+    <li><div><b>MRI in Engineering Practice</b><span>Learnak Workshop</span></div><time>Apr 2025</time></li>
+    <li><div><b>Introduction to CT-Scan Machine</b><span>Learnak Workshop</span></div><time>Apr 2025</time></li>
+  </ul>
+  <h3 class="sub">Skills</h3>
+  <div class="skills">
+    <div><h3>Equipment</h3><p>Technical specifications, site readiness, acceptance testing, IEC 60601, ISO 13485, JCI</p></div>
+    <div><h3>AI and data</h3><p>Computer vision, retrieval with language models, Python, PyTorch, TensorFlow, OpenCV, MATLAB</p></div>
+    <div><h3>Languages</h3><p>Arabic (native), English (fluent), German (basic)</p></div>
+  </div>
+</div></section>
+
+<section id="contact" class="dark"><div class="wrap">
+  <h2>Get in touch</h2>
+  <p class="lead">About imaging equipment, a research collaboration or a healthcare AI project.</p>
+  <a class="mail" href="mailto:eng.alirefaai@gmail.com">eng.alirefaai@gmail.com</a>
+  <div class="links"><a href="tel:+963995068832">+963 99 506 8832 (Syria)</a><a href="tel:+96181986049">+961 81 986 049 (Lebanon)</a></div>
+  <div class="links" style="margin-top:4px"><a href="https://www.linkedin.com/in/alirifa3i" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/alirasoulrifai" target="_blank" rel="noopener">GitHub</a><a href="https://www.researchgate.net/profile/Ali-Rasoul-Rifai" target="_blank" rel="noopener">ResearchGate</a><a href="https://huggingface.co/AliRasoulRifai" target="_blank" rel="noopener">Hugging Face</a></div>
+  <p class="note">I publish as A. R. Rifai. © 2026 Ali Rasoul Refaai</p>
+</div></section>
+</main>
 
 <script>
-// Hamburger menu
+// Real parallel-beam CT: project the photo, filter each view (Ram-Lak), back-project.
 (function(){
-  const btn = document.getElementById('hamburger');
-  const links = document.getElementById('nav-links');
-  if (!btn || !links) return;
-  btn.addEventListener('click', () => {
-    btn.classList.toggle('open');
-    links.classList.toggle('open');
-  });
-  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    btn.classList.remove('open');
-    links.classList.remove('open');
-  }));
-})();
-
-// ── Scroll reveal ────────────────────────────────────────────────────────────
-(function(){
-  const reveal=document.querySelectorAll('.timeline-item,.project-card,.pub-item,.cert-item,.edu-card');
-  const triggerZone=window.innerHeight*0.85;
-  function check(){
-    reveal.forEach((el,i)=>{
-      if(el.classList.contains('visible'))return;
-      const r=el.getBoundingClientRect();
-      if(r.top<triggerZone){
-        const d=Math.min(i*80,350);
-        setTimeout(()=>{ el.classList.remove('animate-hidden'); el.classList.add('visible'); },d);
-      }
-    });
+  const N=256,R=N/2,V=180,$=i=>document.getElementById(i);
+  const cv=$('ct'),ctx=cv.getContext('2d'),img=document.querySelector('#gantry img'),rot=$('rot'),gantry=$('gantry'),range=$('views'),out=$('n');
+  const src=new Float32Array(N*N),acc=new Float32Array(N*N),pix=ctx.createImageData(N,N),views=[];
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let raf=0,queued=false;
+  const kern=new Float32Array(2*N);
+  for(let i=0;i<2*N;i++){const d=i-N;kern[i]=d===0?.25:(d%2?-1/(Math.PI*Math.PI*d*d):0)}
+  function view(k){
+    if(views[k])return views[k];
+    const a=k*Math.PI/V,c=Math.cos(a),s=Math.sin(a),p=new Float32Array(N),q=new Float32Array(N);
+    for(let t=0;t<N;t++){const T=t-R+.5,h=Math.sqrt(Math.max(0,R*R-T*T));let sum=0;
+      for(let u=-h;u<h;u++){const x=T*c-u*s+R-.5,y=T*s+u*c+R-.5,i=Math.floor(x),j=Math.floor(y);
+        if(i<0||j<0||i>N-2||j>N-2)continue;const f=x-i,g=y-j,o=j*N+i;
+        sum+=(src[o]*(1-f)+src[o+1]*f)*(1-g)+(src[o+N]*(1-f)+src[o+N+1]*f)*g}
+      p[t]=sum}
+    for(let t=0;t<N;t++){let v=0;for(let m=0;m<N;m++)v+=p[m]*kern[t-m+N];q[t]=v}
+    return views[k]={q,c,s};
   }
-  reveal.forEach(el=>el.classList.add('animate-hidden'));
-  if(typeof IntersectionObserver!=='undefined'){
-    const io=new IntersectionObserver(entries=>{
-      entries.forEach((e,i)=>{
-        if(e.isIntersecting){
-          const d=Math.min(i*80,350);
-          setTimeout(()=>{ e.target.classList.remove('animate-hidden'); e.target.classList.add('visible'); },d);
-          io.unobserve(e.target);
-        }
-      });
-    },{threshold:0.1, rootMargin:'0px 0px 100px 0px'});
-    reveal.forEach(el=>io.observe(el));
-  }
-  check();
-  window.addEventListener('scroll',check,{passive:true});
-  window.addEventListener('resize',check);
+  function add(k){const w=view(k),q=w.q;
+    for(let y=0;y<N;y++){const Y=y-R+.5,h=Math.sqrt(Math.max(0,R*R-Y*Y));
+      for(let x=Math.ceil(R-h);x<R+h-1;x++){const t=(x-R+.5)*w.c+Y*w.s+R-.5,i=Math.floor(t);
+        if(i<0||i>N-2)continue;const f=t-i;acc[y*N+x]+=q[i]*(1-f)+q[i+1]*f}}}
+  function draw(n){const k=Math.PI/n,d=pix.data;
+    for(let i=0;i<N*N;i++){let v=acc[i]*k;v=v<0?0:v>1?1:v;const o=i*4; // tint from deep petrol to film white
+      d[o]=4+v*234;d[o+1]=30+v*214;d[o+2]=36+v*208;d[o+3]=255}
+    ctx.putImageData(pix,0,0)}
+  function rebuild(n){acc.fill(0);for(let i=0;i<n;i++)add(Math.round(i*V/n)%V);draw(n);out.value=n}
+  function scan(){cancelAnimationFrame(raf);range.value=V;
+    if(still){rebuild(V);return}
+    acc.fill(0);let k=0,t0=performance.now();gantry.classList.add('scanning');
+    (function step(now){const e=Math.min(1,Math.max(0,(now-t0)/3600)),to=Math.round(e*V);let c=0;
+      while(k<to&&c++<8)add(k++);
+      draw(V);out.value=k;range.value=k;rot.style.transform='rotate('+(k/V*360)+'deg)';
+      if(k<V)raf=requestAnimationFrame(step);else{gantry.classList.remove('scanning');rot.style.transform=''}
+    })(t0)}
+  function init(){const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d');x.drawImage(img,0,0,N,N);
+    let d;try{d=x.getImageData(0,0,N,N).data}catch(e){return} // opened from disk: keep the plain photo
+    for(let i=0;i<N*N;i++){const X=i%N-R+.5,Y=(i/N|0)-R+.5;src[i]=X*X+Y*Y<(R-2)*(R-2)?d[i*4]/255:0}
+    cv.hidden=false;scan();
+    range.addEventListener('input',()=>{cancelAnimationFrame(raf);gantry.classList.remove('scanning');rot.style.transform='';out.value=range.value;
+      if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;rebuild(+range.value)})}});
+    $('again').addEventListener('click',scan)}
+  img.complete&&img.naturalWidth?init():img.addEventListener('load',init);
 })();
 
-// ═══════════════════════════════════════════════
-// MATH UTILS
-// ═══════════════════════════════════════════════
-function rotX(p,a){ return [p[0], p[1]*Math.cos(a)-p[2]*Math.sin(a), p[1]*Math.sin(a)+p[2]*Math.cos(a)]; }
-function rotY(p,a){ return [p[0]*Math.cos(a)+p[2]*Math.sin(a), p[1], -p[0]*Math.sin(a)+p[2]*Math.cos(a)]; }
-function rotZ(p,a){ return [p[0]*Math.cos(a)-p[1]*Math.sin(a), p[0]*Math.sin(a)+p[1]*Math.cos(a), p[2]]; }
-
-// ═══════════════════════════════════════════════
-// FIX: initCanvas — robust resize that works on first paint
-// ═══════════════════════════════════════════════
-function initCanvas(id) {
-  const el = document.getElementById(id);
-  const parent = el.parentElement;
-  const ctx = el.getContext('2d');
-  const dpr = window.devicePixelRatio || 1;
-
-  function resize() {
-    // Use offsetWidth/offsetHeight which are available even before layout settles
-    const w = parent.offsetWidth  || window.innerWidth;
-    const h = parent.offsetHeight || 400;
-    el.width  = Math.round(w * dpr);
-    el.height = Math.round(h * dpr);
-    el.style.width  = w + 'px';
-    el.style.height = h + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
-  // Run resize immediately + on load + on resize
-  resize();
-  window.addEventListener('load',   resize);
-  window.addEventListener('resize', resize);
-
-  return {
-    ctx,
-    getW: () => parent.offsetWidth  || window.innerWidth,
-    getH: () => parent.offsetHeight || 400
-  };
-}
-
-// ═══════════════════════════════════════════════
-// BG 1 — ATOM (Hero)
-// ═══════════════════════════════════════════════
+// Class balance chart
 (function(){
-  const {ctx,getW,getH} = initCanvas('bg-atom');
-  const cloud = Array.from({length:500},()=>{
-    const r=65+Math.random()*185, la=(Math.random()-.5)*Math.PI, lo=Math.random()*Math.PI*2;
-    return [r*Math.cos(la)*Math.cos(lo), r*Math.sin(la), r*Math.cos(la)*Math.sin(lo)];
-  });
-  const rings=[
-    {r:92,  tilt:0,    tiltZ:0,   col:'56,189,248', spd:0.30, n:2},
-    {r:148, tilt:1.05, tiltZ:0.3, col:'52,211,153', spd:0.18, n:6},
-    {r:205, tilt:1.9,  tiltZ:0.8, col:'167,139,250',spd:0.11, n:8},
-  ];
-  let t=0;
-  (function draw(){
-    const W=getW(), H=getH();
-    const dpr=window.devicePixelRatio||1;
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    ctx.clearRect(0,0,W,H);
-    const FOV=520, OX=W*0.73, OY=H*0.5, rx=0.35, ry=t*0.11;
-    const tr=p=>rotY(rotX(p,rx),ry);
-    const pr=p=>{ const q=tr(p); const z=q[2]+FOV; if(z<=0)return null; const s=FOV/z; return [OX+q[0]*s,OY+q[1]*s,s]; };
-    cloud.forEach(p=>{ const pp=pr(p); if(!pp)return; ctx.beginPath(); ctx.arc(pp[0],pp[1],1.2,0,Math.PI*2); ctx.fillStyle=`rgba(56,189,248,${0.04+pp[2]*0.025})`; ctx.fill(); });
-    rings.forEach(ring=>{
-      for(let i=0;i<110;i++){ const a=(i/110)*Math.PI*2; let p=[ring.r*Math.cos(a),ring.r*Math.sin(a),0]; p=rotX(p,ring.tilt); p=rotZ(p,ring.tiltZ); const pp=pr(p); if(!pp)return; ctx.beginPath(); ctx.arc(pp[0],pp[1],0.9,0,Math.PI*2); ctx.fillStyle=`rgba(${ring.col},0.2)`; ctx.fill(); }
-      for(let ei=0;ei<ring.n;ei++){
-        const a=(ei/ring.n)*Math.PI*2+t*ring.spd;
-        let p=[ring.r*Math.cos(a),ring.r*Math.sin(a),0]; p=rotX(p,ring.tilt); p=rotZ(p,ring.tiltZ);
-        const pp=pr(p); if(!pp)return;
-        const g=ctx.createRadialGradient(pp[0],pp[1],0,pp[0],pp[1],11);
-        g.addColorStop(0,`rgba(${ring.col},0.9)`); g.addColorStop(1,`rgba(${ring.col},0)`);
-        ctx.beginPath(); ctx.arc(pp[0],pp[1],11,0,Math.PI*2); ctx.fillStyle=g; ctx.fill();
-        ctx.beginPath(); ctx.arc(pp[0],pp[1],3.5,0,Math.PI*2); ctx.fillStyle=`rgba(${ring.col},1)`; ctx.fill();
-      }
-    });
-    const ng=ctx.createRadialGradient(OX,OY,0,OX,OY,32); ng.addColorStop(0,'rgba(56,189,248,0.9)'); ng.addColorStop(0.4,'rgba(56,189,248,0.35)'); ng.addColorStop(1,'rgba(56,189,248,0)');
-    ctx.beginPath(); ctx.arc(OX,OY,32,0,Math.PI*2); ctx.fillStyle=ng; ctx.fill();
-    ctx.beginPath(); ctx.arc(OX,OY,11,0,Math.PI*2); ctx.fillStyle='#38bdf8'; ctx.fill();
-    ctx.beginPath(); ctx.arc(OX,OY,5.5,0,Math.PI*2); ctx.fillStyle='#e0f2fe'; ctx.fill();
-    t+=0.016; requestAnimationFrame(draw);
-  })();
-})();
-
-// ═══════════════════════════════════════════════
-// BG 2 — NEURAL NETWORK (Experience)
-// ═══════════════════════════════════════════════
-(function(){
-  const {ctx,getW,getH} = initCanvas('bg-nn');
-  const layers=[3,5,6,5,3];
-  let t=0, nodes=[], pulses=[];
-  function rebuild(){
-    const W=getW(), H=getH();
-    nodes=[];
-    layers.forEach((n,li)=>{
-      const arr=[], x=(li/(layers.length-1)-0.5)*W*0.52;
-      for(let ni=0;ni<n;ni++){ arr.push([x,(ni/(n>1?n-1:1)-0.5)*H*0.52,(Math.random()-.5)*55]); }
-      nodes.push(arr);
-    });
-    pulses=[];
-    for(let li=0;li<nodes.length-1;li++) nodes[li].forEach((_,fi)=>nodes[li+1].forEach((_,ti)=>{ if(Math.random()>0.38) pulses.push({fl:li,fn:fi,tl:li+1,tn:ti,t:Math.random(),spd:0.003+Math.random()*0.004}); }));
-  }
-  rebuild(); window.addEventListener('resize',rebuild);
-  (function draw(){
-    const W=getW(), H=getH();
-    const dpr=window.devicePixelRatio||1;
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    ctx.clearRect(0,0,W,H);
-    const FOV=600, OX=W*0.65, OY=H*0.5, ry=t*0.055;
-    const tr=p=>rotY(p,ry);
-    const pr=p=>{ const q=tr(p); const z=q[2]+FOV; if(z<=0)return null; const s=FOV/z; return [OX+q[0]*s,OY+q[1]*s,s]; };
-    for(let li=0;li<nodes.length-1;li++) nodes[li].forEach(f=>{ const pf=pr(f); if(!pf)return; nodes[li+1].forEach(t2=>{ const pt=pr(t2); if(!pt)return; ctx.beginPath(); ctx.moveTo(pf[0],pf[1]); ctx.lineTo(pt[0],pt[1]); ctx.strokeStyle='rgba(52,211,153,0.07)'; ctx.lineWidth=0.8; ctx.stroke(); }); });
-    pulses.forEach(p=>{ p.t=(p.t+p.spd)%1; const f=nodes[p.fl][p.fn],t2=nodes[p.tl][p.tn]; const lp=[f[0]+(t2[0]-f[0])*p.t,f[1]+(t2[1]-f[1])*p.t,f[2]+(t2[2]-f[2])*p.t]; const pp=pr(lp); if(!pp)return; const al=Math.sin(p.t*Math.PI)*0.65; const g=ctx.createRadialGradient(pp[0],pp[1],0,pp[0],pp[1],7); g.addColorStop(0,`rgba(110,231,183,${al})`); g.addColorStop(1,'rgba(52,211,153,0)'); ctx.beginPath(); ctx.arc(pp[0],pp[1],7,0,Math.PI*2); ctx.fillStyle=g; ctx.fill(); });
-    nodes.forEach((layer,li)=>layer.forEach((n,ni)=>{ const pp=pr(n); if(!pp)return; const pulse=0.22+0.32*Math.abs(Math.sin(t*0.8+li*1.3+ni*0.7)); const g=ctx.createRadialGradient(pp[0],pp[1],0,pp[0],pp[1],12); g.addColorStop(0,`rgba(52,211,153,${pulse})`); g.addColorStop(1,'rgba(52,211,153,0)'); ctx.beginPath(); ctx.arc(pp[0],pp[1],12,0,Math.PI*2); ctx.fillStyle=g; ctx.fill(); ctx.beginPath(); ctx.arc(pp[0],pp[1],3.5,0,Math.PI*2); ctx.fillStyle=`rgba(52,211,153,${0.38+pulse*0.5})`; ctx.fill(); }));
-    t+=0.016; requestAnimationFrame(draw);
-  })();
-})();
-
-// ═══════════════════════════════════════════════
-// BG 3 — FLOATING MATH FORMULAS (Projects)
-// ═══════════════════════════════════════════════
-(function(){
-  const {ctx,getW,getH} = initCanvas('bg-body');
-
-  const SYMBOLS = [
-    '∇²ψ = 0', 'E = mc²', '∮ B·dA = 0', 'F = ma',
-    'σ = √(Σ(xᵢ-μ)²/N)', 'P(A|B) = P(B|A)P(A)/P(B)',
-    '∫₋∞^∞ e^(-x²)dx = √π', 'i ℏ ∂ψ/∂t = Ĥψ',
-    'eⁱᵖⁱ + 1 = 0', '∇·E = ρ/ε₀',
-    'Δx·Δp ≥ ℏ/2', 'ds² = -c²dt² + dx²',
-    'y = σ(Wᵀx + b)', '∂L/∂w = -2Xᵀ(y-Xw)',
-    'softmax(xᵢ) = eˣⁱ/Σeˣʲ', 'KL(P‖Q) = Σ P log(P/Q)',
-    '||w||² → min', 'J(θ) = -1/m Σ log(hθ)',
-    'ŷ = argmax P(y|x)', 'conv(f,g) = ∫f(τ)g(t-τ)dτ',
-    'α', 'β', 'γ', 'λ', 'μ', 'σ', 'θ', 'Σ', 'Π', 'Δ',
-    '∂', '∇', '∞', '∈', '∀', '∃', '⊗', '⊕', '∝', '≈',
-    '√', 'ℝ', 'ℕ', 'ℤ', '∫', '∮', '⟨ψ|', '|ψ⟩',
-  ];
-
-  const COLORS = [
-    '56,189,248', '52,211,153', '167,139,250',
-    '244,114,182', '251,191,36', '148,163,184',
-  ];
-
-  let particles = [];
-
-  function init() {
-    const W = getW(), H = getH();
-    particles = Array.from({ length: 38 }, () => ({
-      text:  SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)],
-      x:     Math.random() * W,
-      y:     Math.random() * H,
-      vx:    (Math.random() - 0.5) * 0.38,
-      vy:    (Math.random() - 0.5) * 0.32,
-      size:  Math.random() * 9 + 9,          // 9–18 px
-      alpha: Math.random() * 0.22 + 0.07,    // 0.07–0.29
-      col:   COLORS[Math.floor(Math.random() * COLORS.length)],
-      drift: Math.random() * Math.PI * 2,    // phase for gentle wobble
-      wobbleAmp:  (Math.random() * 0.18 + 0.06),
-      wobbleFreq: (Math.random() * 0.4  + 0.2),
-      rot:   (Math.random() - 0.5) * 0.18,  // slight tilt
-    }));
-  }
-  init();
-
-  let t = 0;
-  (function draw() {
-    const W = getW(), H = getH();
-    const dpr = window.devicePixelRatio || 1;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, W, H);
-
-    particles.forEach(p => {
-      // gentle sinusoidal wobble on top of linear drift
-      p.x += p.vx + Math.sin(t * p.wobbleFreq + p.drift) * p.wobbleAmp;
-      p.y += p.vy + Math.cos(t * p.wobbleFreq + p.drift) * p.wobbleAmp * 0.6;
-
-      // wrap around edges with a small margin
-      const pad = 80;
-      if (p.x < -pad) p.x = W + pad;
-      if (p.x > W + pad) p.x = -pad;
-      if (p.y < -pad) p.y = H + pad;
-      if (p.y > H + pad) p.y = -pad;
-
-      // slow alpha pulse for a breathing effect
-      const pulse = p.alpha + 0.06 * Math.sin(t * 0.7 + p.drift);
-
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rot);
-
-      // soft glow behind the text
-      const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, p.size * 2.2);
-      glow.addColorStop(0, `rgba(${p.col},${Math.max(0, pulse * 0.55)})`);
-      glow.addColorStop(1, `rgba(${p.col},0)`);
-      ctx.beginPath();
-      ctx.arc(0, 0, p.size * 2.2, 0, Math.PI * 2);
-      ctx.fillStyle = glow;
-      ctx.fill();
-
-      // the formula / symbol text
-      ctx.font = `500 ${p.size}px 'DM Sans', monospace`;
-      ctx.fillStyle = `rgba(${p.col},${Math.max(0, pulse)})`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(p.text, 0, 0);
-
-      ctx.restore();
-    });
-
-    t += 0.016;
-    requestAnimationFrame(draw);
-  })();
-})();
-
-// ═══════════════════════════════════════════════
-// BG 4 — RADIOLOGY MRI (Publications)
-// ═══════════════════════════════════════════════
-(function(){
-  const {ctx,getW,getH} = initCanvas('bg-radio');
-  function shellEdges(r,st,sl){ const v=[]; for(let s=0;s<=st;s++){ const la=Math.PI*s/st-Math.PI/2; for(let l=0;l<sl;l++){ const lo=Math.PI*2*l/sl; v.push([r*Math.cos(la)*Math.cos(lo),r*Math.sin(la),r*Math.cos(la)*Math.sin(lo)]); } } const e=[]; for(let s=0;s<=st;s++) for(let l=0;l<sl;l++){ e.push([v[s*sl+l],v[s*sl+(l+1)%sl]]); if(s<st) e.push([v[s*sl+l],v[(s+1)*sl+l]]); } return e; }
-  const shells=[{e:shellEdges(110,9,13),col:'67,56,202',al:0.2},{e:shellEdges(90,8,12),col:'109,40,217',al:0.16},{e:shellEdges(70,7,10),col:'139,92,246',al:0.15},{e:shellEdges(46,6,9),col:'196,181,253',al:0.18}];
-  const structs=[{pos:[22,0,5],r:13,col:'240,171,252'},{pos:[-22,0,5],r:13,col:'240,171,252'},{pos:[0,0,0],r:18,col:'129,140,248'},{pos:[42,6,0],r:8,col:'196,181,253'},{pos:[-42,6,0],r:8,col:'196,181,253'},{pos:[0,-34,0],r:10,col:'124,58,237'}];
-  let t=0;
-  (function draw(){
-    const W=getW(), H=getH();
-    const dpr=window.devicePixelRatio||1;
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    ctx.clearRect(0,0,W,H);
-    const FOV=480, OX=W*0.68, OY=H*0.5, rx=0.28, ry=t*0.065;
-    const tr=p=>rotY(rotX(p,rx),ry);
-    const pr=p=>{ const q=tr(p); const z=q[2]+FOV; if(z<=0)return null; const s=FOV/z; return [OX+q[0]*s,OY+q[1]*s,s,q[2]]; };
-    shells.forEach(sh=>{ ctx.lineWidth=0.65; sh.e.forEach(([a,b])=>{ const pa=pr(a),pb=pr(b); if(!pa||!pb)return; const d=Math.max(0,Math.min(1,(tr(a)[2]+250)/500)); ctx.beginPath(); ctx.moveTo(pa[0],pa[1]); ctx.lineTo(pb[0],pb[1]); ctx.strokeStyle=`rgba(${sh.col},${sh.al*d+0.04})`; ctx.stroke(); }); });
-    const scanY=Math.sin(t*0.45)*82;
-    const plR=108, pts=[];
-    for(let i=0;i<=72;i++){ const a=(i/72)*Math.PI*2; const pp=pr([plR*Math.cos(a),scanY,plR*Math.sin(a)]); if(pp) pts.push(pp); }
-    if(pts.length>2){ ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]); pts.forEach(p=>ctx.lineTo(p[0],p[1])); ctx.closePath(); ctx.fillStyle=`rgba(167,139,250,${0.04+0.02*Math.abs(Math.sin(t*2))})`; ctx.fill(); ctx.strokeStyle='rgba(196,181,253,0.45)'; ctx.lineWidth=1; ctx.stroke(); }
-    for(let g=-90;g<=90;g+=24){ const pa=pr([g,scanY,-108]),pb=pr([g,scanY,108]),pc=pr([-108,scanY,g]),pd=pr([108,scanY,g]); ctx.lineWidth=0.4; ctx.strokeStyle='rgba(109,40,217,0.15)'; if(pa&&pb){ctx.beginPath();ctx.moveTo(pa[0],pa[1]);ctx.lineTo(pb[0],pb[1]);ctx.stroke();} if(pc&&pd){ctx.beginPath();ctx.moveTo(pc[0],pc[1]);ctx.lineTo(pd[0],pd[1]);ctx.stroke();} }
-    const sba=pr([-108,scanY,0]),sbb=pr([108,scanY,0]); if(sba&&sbb){ctx.beginPath();ctx.moveTo(sba[0],sba[1]);ctx.lineTo(sbb[0],sbb[1]);ctx.strokeStyle=`rgba(232,121,249,${0.5+0.18*Math.sin(t*4)})`;ctx.lineWidth=1.8;ctx.stroke();}
-    [...structs].map(s=>({...s,_pp:pr(s.pos),_z:tr(s.pos)[2]})).sort((a,b)=>a._z-b._z).forEach(s=>{ if(!s._pp)return; const dist=Math.abs(s.pos[1]-scanY),lit=dist<20; const [x,y]=s._pp; ctx.globalAlpha=lit?0.32:0.1; const g=ctx.createRadialGradient(x,y,0,x,y,s.r*2.5); g.addColorStop(0,`rgb(${s.col})`); g.addColorStop(1,`rgba(${s.col},0)`); ctx.beginPath(); ctx.arc(x,y,s.r*2.5,0,Math.PI*2); ctx.fillStyle=g; ctx.fill(); ctx.globalAlpha=1; ctx.beginPath(); ctx.arc(x,y,s.r,0,Math.PI*2); ctx.fillStyle=`rgba(${s.col},${lit?0.8:0.28})`; ctx.fill(); });
-    ctx.font='600 8px monospace'; ctx.fillStyle='rgba(167,139,250,0.38)';
-    [`SLICE ${Math.round((scanY+82)/1.64).toString().padStart(3,'0')}`,`FIELD 3.0T`,`MODE  T2W`].forEach((ln,i)=>ctx.fillText(ln,14,18+i*13));
-    t+=0.016; requestAnimationFrame(draw);
-  })();
-})();
-
-
-// ═══════════════════════════════════════════════
-// BG EDU — DNA DOUBLE HELIX slanted (Education)
-// Helix axis runs diagonally (bottom-left → top-right).
-// Two sine waves perpendicular to that axis, scrolling
-// upward along it continuously.
-// ═══════════════════════════════════════════════
-(function(){
-  const {ctx,getW,getH} = initCanvas('bg-edu');
-
-  const PERIOD = 130;   // px along the axis per full twist
-  const AMP    = 52;    // amplitude perpendicular to axis
-  const SPD    = 0.9;   // units per frame along the axis (upward)
-  const SLANT  = -0.55; // axis angle in radians (negative = leans top-right)
-
-  // unit vectors along and perpendicular to the helix axis
-  const ax_dx = Math.sin(SLANT), ax_dy = -Math.cos(SLANT); // along axis (upward dir)
-  const px_dx = Math.cos(SLANT), px_dy =  Math.sin(SLANT); // perpendicular
-
-  const COLS = [
-    ['56,189,248',  '167,139,250'],
-    ['52,211,153',  '244,114,182'],
-  ];
-
-  let offset = 0;
-
-  (function draw(){
-    const W = getW(), H = getH();
-    const dpr = window.devicePixelRatio || 1;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, W, H);
-
-    offset = (offset + SPD) % PERIOD;
-
-    // Helix spine runs through centre-right of section
-    const OX = W * 0.72, OY = H * 0.5;
-
-    // How far along axis we need to sample to cover entire canvas
-    const diag = Math.sqrt(W * W + H * H);
-    const TOTAL = diag + PERIOD * 2;
-    const STEPS = Math.ceil(TOTAL / 2);
-
-    // Convert axis parameter t → canvas (x, y)
-    // t=0 is at (OX,OY); positive t goes "upward" along the slanted axis
-    const toCanvas = (t, perp) => [
-      OX + t * ax_dx + perp * px_dx,
-      OY + t * ax_dy + perp * px_dy,
-    ];
-
-    // Sine value along axis for each strand
-    const sineA = t => AMP * Math.sin((t + offset) * (Math.PI * 2 / PERIOD));
-    const sineB = t => AMP * Math.sin((t + offset) * (Math.PI * 2 / PERIOD) + Math.PI);
-
-    // Clamp t range so we start below canvas and end above
-    const tStart = -TOTAL / 2;
-    const tEnd   =  TOTAL / 2;
-
-    // ── Strand A ─────────────────────────────────────────────────────
-    ctx.beginPath();
-    for (let i = 0; i <= STEPS; i++) {
-      const t = tStart + i * 2;
-      const [x, y] = toCanvas(t, sineA(t));
-      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-    }
-    ctx.strokeStyle = 'rgba(56,189,248,0.38)';
-    ctx.lineWidth = 1.5; ctx.stroke();
-
-    // ── Strand B ─────────────────────────────────────────────────────
-    ctx.beginPath();
-    for (let i = 0; i <= STEPS; i++) {
-      const t = tStart + i * 2;
-      const [x, y] = toCanvas(t, sineB(t));
-      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-    }
-    ctx.strokeStyle = 'rgba(167,139,250,0.38)';
-    ctx.lineWidth = 1.5; ctx.stroke();
-
-    // ── Rungs every half-period ───────────────────────────────────────
-    const rungSpacing = PERIOD / 2;
-    const firstRung = tStart + (((-offset - tStart) % rungSpacing) + rungSpacing) % rungSpacing;
-    const nRungs = Math.ceil(TOTAL / rungSpacing) + 2;
-
-    for (let i = 0; i < nRungs; i++) {
-      const t = firstRung + i * rungSpacing;
-      const [axX, axY] = toCanvas(t, 0); // point on axis
-
-      // skip if axis point is far outside canvas
-      if (axX < -AMP - 20 || axX > W + AMP + 20 || axY < -AMP - 20 || axY > H + AMP + 20) continue;
-
-      // fade based on distance from canvas centre along axis
-      const distFromCentre = Math.sqrt((axX - OX) ** 2 + (axY - OY) ** 2);
-      const f = Math.max(0, 1 - distFromCentre / (diag * 0.52));
-      if (f <= 0) continue;
-
-      const [xA, yA] = toCanvas(t, sineA(t));
-      const [xB, yB] = toCanvas(t, sineB(t));
-      const [cA, cB] = COLS[i % COLS.length];
-
-      // rung line
-      ctx.beginPath(); ctx.moveTo(xA, yA); ctx.lineTo(xB, yB);
-      ctx.strokeStyle = `rgba(148,163,184,${0.15 * f})`;
-      ctx.lineWidth = 1; ctx.stroke();
-
-      // node A
-      const gA = ctx.createRadialGradient(xA, yA, 0, xA, yA, 11);
-      gA.addColorStop(0, `rgba(${cA},${0.8 * f})`);
-      gA.addColorStop(1, `rgba(${cA},0)`);
-      ctx.beginPath(); ctx.arc(xA, yA, 11, 0, Math.PI*2); ctx.fillStyle = gA; ctx.fill();
-      ctx.beginPath(); ctx.arc(xA, yA, 3.5, 0, Math.PI*2); ctx.fillStyle = `rgba(${cA},${0.9*f})`; ctx.fill();
-
-      // node B
-      const gB = ctx.createRadialGradient(xB, yB, 0, xB, yB, 11);
-      gB.addColorStop(0, `rgba(${cB},${0.8 * f})`);
-      gB.addColorStop(1, `rgba(${cB},0)`);
-      ctx.beginPath(); ctx.arc(xB, yB, 11, 0, Math.PI*2); ctx.fillStyle = gB; ctx.fill();
-      ctx.beginPath(); ctx.arc(xB, yB, 3.5, 0, Math.PI*2); ctx.fillStyle = `rgba(${cB},${0.9*f})`; ctx.fill();
-    }
-
-    requestAnimationFrame(draw);
-  })();
-})();
-
-// Clone DNA helix for Certificates section
-(function(){
-  if(!document.getElementById('bg-cert')) return;
-  const {ctx,getW,getH} = initCanvas('bg-cert');
-  const PERIOD=130,AMP=52,SPD=0.9,SLANT=-0.55;
-  const ax_dx=Math.sin(SLANT),ax_dy=-Math.cos(SLANT),px_dx=Math.cos(SLANT),px_dy=Math.sin(SLANT);
-  const COLS=[['56,189,248','167,139,250'],['52,211,153','244,114,182']];
-  let offset=0;
-  (function draw(){
-    const W=getW(),H=getH(),dpr=window.devicePixelRatio||1;
-    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
-    offset=(offset+SPD)%PERIOD;
-    const OX=W*0.28,OY=H*0.5,diag=Math.sqrt(W*W+H*H),TOTAL=diag+PERIOD*2,STEPS=Math.ceil(TOTAL/2);
-    const toCanvas=(t,p)=>[OX+t*ax_dx+p*px_dx,OY+t*ax_dy+p*px_dy];
-    const sA=t=>AMP*Math.sin((t+offset)*(Math.PI*2/PERIOD));
-    const sB=t=>AMP*Math.sin((t+offset)*(Math.PI*2/PERIOD)+Math.PI);
-    const tS=-TOTAL/2,tE=TOTAL/2;
-    ctx.beginPath(); for(let i=0;i<=STEPS;i++){const t=tS+i*2;const[x,y]=toCanvas(t,sA(t));i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);} ctx.strokeStyle='rgba(56,189,248,0.38)';ctx.lineWidth=1.5;ctx.stroke();
-    ctx.beginPath(); for(let i=0;i<=STEPS;i++){const t=tS+i*2;const[x,y]=toCanvas(t,sB(t));i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);} ctx.strokeStyle='rgba(167,139,250,0.38)';ctx.lineWidth=1.5;ctx.stroke();
-    const rs=PERIOD/2,fr=tS+(((- offset-tS)%rs)+rs)%rs,nR=Math.ceil(TOTAL/rs)+2;
-    for(let i=0;i<nR;i++){const t=fr+i*rs;const[axX,axY]=toCanvas(t,0);if(axX<-AMP-20||axX>W+AMP+20||axY<-AMP-20||axY>H+AMP+20)continue;const dC=Math.sqrt((axX-OX)**2+(axY-OY)**2),f=Math.max(0,1-dC/(diag*0.52));if(f<=0)continue;const[xA,yA]=toCanvas(t,sA(t));const[xB,yB]=toCanvas(t,sB(t));const[cA,cB]=COLS[i%COLS.length];ctx.beginPath();ctx.moveTo(xA,yA);ctx.lineTo(xB,yB);ctx.strokeStyle=`rgba(148,163,184,${0.15*f})`;ctx.lineWidth=1;ctx.stroke();const gA=ctx.createRadialGradient(xA,yA,0,xA,yA,11);gA.addColorStop(0,`rgba(${cA},${0.8*f})`);gA.addColorStop(1,`rgba(${cA},0)`);ctx.beginPath();ctx.arc(xA,yA,11,0,Math.PI*2);ctx.fillStyle=gA;ctx.fill();ctx.beginPath();ctx.arc(xA,yA,3.5,0,Math.PI*2);ctx.fillStyle=`rgba(${cA},${0.9*f})`;ctx.fill();const gB=ctx.createRadialGradient(xB,yB,0,xB,yB,11);gB.addColorStop(0,`rgba(${cB},${0.8*f})`);gB.addColorStop(1,`rgba(${cB},0)`);ctx.beginPath();ctx.arc(xB,yB,11,0,Math.PI*2);ctx.fillStyle=gB;ctx.fill();ctx.beginPath();ctx.arc(xB,yB,3.5,0,Math.PI*2);ctx.fillStyle=`rgba(${cB},${0.9*f})`;ctx.fill();}
-    requestAnimationFrame(draw);
-  })();
-})();
-
-// Clone neural-net for Skills section
-(function(){
-  if(!document.getElementById('bg-skills')) return;
-  const {ctx,getW,getH} = initCanvas('bg-skills');
-  const NODE_COUNT=38,MAX_DIST=130;
-  let nodes=[];
-  function init(){const W=getW(),H=getH();nodes=Array.from({length:NODE_COUNT},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*0.5,vy:(Math.random()-.5)*0.5,r:Math.random()*2+1.5,col:['56,189,248','167,139,250','52,211,153','244,114,182'][Math.floor(Math.random()*4)]}));}
-  init();
-  (function draw(){
-    const W=getW(),H=getH();
-    ctx.clearRect(0,0,W,H);
-    nodes.forEach(n=>{n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1;});
-    for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const dx=nodes[i].x-nodes[j].x,dy=nodes[i].y-nodes[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<MAX_DIST){ctx.beginPath();ctx.moveTo(nodes[i].x,nodes[i].y);ctx.lineTo(nodes[j].x,nodes[j].y);ctx.strokeStyle=`rgba(56,189,248,${0.18*(1-d/MAX_DIST)})`;ctx.lineWidth=0.6;ctx.stroke();}}
-    nodes.forEach(n=>{const g=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,n.r*3);g.addColorStop(0,`rgba(${n.col},0.7)`);g.addColorStop(1,`rgba(${n.col},0)`);ctx.beginPath();ctx.arc(n.x,n.y,n.r*3,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,Math.PI*2);ctx.fillStyle=`rgba(${n.col},0.85)`;ctx.fill();});
-    requestAnimationFrame(draw);
-  })();
+  const D=[['Mole',12875],['Mela-noma',4522],['Basal cell',3323],['Benign kerat.',2624],['Actinic kerat.',867],['Squam. cell',628],['Vasc. lesion',253],['Derm. fibroma',239]];
+  const el=document.getElementById('bars');
+  el.innerHTML=D.map(d=>'<div><b></b><i></i><span>'+d[0].replace('-','&shy;')+'</span></div>').join('');
+  const set=v=>[...el.children].forEach((c,i)=>{const n=v||D[i][1];c.style.setProperty('--h',n/12875);c.firstChild.textContent=n.toLocaleString('en')});
+  document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));set(+b.dataset.v)}));
+  set(0);
 })();
 </script>
 </body>
